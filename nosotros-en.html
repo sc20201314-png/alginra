@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About us | Alginra Pro Beauty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=DM+Serif+Display:ital@0;1&family=Playfair+Display:ital,wght@1,600&family=Caveat+Brush&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --leche:#FBF6F3;   /* blanco lechoso, el tono que más se pide */
+    --nude:#F3DED7;
+    --linea:#EADBD4;
+    --oro:#B8893A;     /* champán, como el magnético dorado */
+    --oro-txt:#7E5A1C;
+    --tinta:#2A1520;   /* ciruela casi negra */
+    --tinta-2:#6E5560;
+    --chicle:#E8327C;
+    --aurora:#DCE3FB;
+    --serif:"DM Serif Display", Georgia, serif;
+    --f:"Bricolage Grotesque", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--tinta);font:400 16px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;color:transparent}
+  a{color:inherit}
+  button,input,select{font:inherit}
+  :focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+  .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  .aviso{background:var(--tinta);color:#f3e6ea;font-size:14px}
+  .aviso .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
+  .aviso b{color:#E9C77B;font-weight:600}
+  .aviso .lado{display:flex;gap:18px}
+  .aviso .lado a{text-decoration:none}
+
+  header{background:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid var(--linea)}
+  .cab{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;height:74px}
+  .marca{display:block;line-height:0;text-decoration:none}
+  .marca img{display:block;height:60px;width:auto}
+  .buscar{display:flex;max-width:520px;width:100%;justify-self:center;border:1px solid var(--linea);background:var(--leche);border-radius:999px;overflow:hidden}
+  .buscar input{flex:1;border:0;padding:12px 18px;color:var(--tinta);background:transparent;min-width:0}
+  .buscar button{border:0;background:var(--tinta);color:#fff;padding:0 20px;cursor:pointer;font-weight:600}
+  .iconos{display:flex;gap:22px;align-items:center;font-size:13px}
+  .iconos a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;position:relative}
+  .iconos svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6}
+  .iconos .n{position:absolute;top:-6px;right:2px;background:var(--chicle);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px;font-style:normal}
+  .menu ul{display:flex;gap:28px;list-style:none;margin:0 auto;padding:0;height:46px;align-items:center;font-size:15px;overflow-x:auto;white-space:nowrap}
+  .menu a{text-decoration:none}
+  .menu a:hover{color:var(--chicle)}
+  .menu .dest{color:var(--oro-txt);font-weight:700}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-decoration:none;font:600 16px/1 var(--f);padding:16px 24px;border-radius:999px;border:0;transition:background .15s}
+  .btn-chicle{background:var(--chicle);color:#fff}
+  .btn-chicle:hover{background:#C9246A}
+  .btn-tinta{background:var(--tinta);color:#fff}
+  .btn-borde{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+  .btn-borde:hover{background:var(--leche)}
+  .btn svg{width:19px;height:19px}
+
+  h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:0}
+  h2{font-size:clamp(34px,3.6vw,52px);line-height:1.02}
+  h2 em,h1 em{font-style:italic}
+  .sec{padding:88px 0}
+  section[id]{scroll-margin-top:124px}
+  .sec-cab{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+  .sec-cab p{margin:12px 0 0;color:var(--tinta-2);max-width:54ch;font-size:17px}
+  .ep{display:inline-block;font:600 13px var(--f);color:var(--oro-txt);margin-bottom:12px}
+
+  /* portada: como un perfil de reels */
+  .portada{background:var(--leche);padding:56px 0 64px;overflow:hidden}
+  .portada .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+  .portada h1{font-size:clamp(46px,5vw,78px);line-height:.98;margin:0 0 22px}
+  .portada p{font-size:19px;max-width:36ch;margin:0 0 30px;color:var(--tinta-2)}
+  .acciones{display:flex;flex-wrap:wrap;gap:12px}
+  .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+  .reel{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--nude);margin:0}
+  .reel:nth-child(2){margin-top:44px}
+  .reel img{width:100%;height:100%;object-fit:cover}
+  .reel figcaption{position:absolute;left:12px;right:12px;bottom:14px;color:#fff;font:400 19px/1.1 var(--serif);text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .reel figcaption small{display:block;font:600 12px var(--f);margin-bottom:4px;letter-spacing:.02em}
+  .reel .vistas{position:absolute;left:12px;top:12px;color:#fff;font-size:12.5px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;gap:5px;align-items:center}
+  .reel .vistas::before{content:"";border-left:8px solid #fff;border-block:5px solid transparent}
+
+  .ventajas ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--linea)}
+  .ventajas li{padding:22px 20px;font-size:14.5px;line-height:1.35;color:var(--tinta-2)}
+  .ventajas li + li{border-left:1px solid var(--linea)}
+  .ventajas b{display:block;font:400 21px/1.15 var(--serif);color:var(--tinta);margin-bottom:3px}
+
+  /* tendencias */
+  .tend{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .t-card{background:#fff;border:1px solid var(--linea);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+  .t-card .img{aspect-ratio:4/5;background:var(--nude)}
+  .t-card img{width:100%;height:100%;object-fit:cover}
+  .t-cuerpo{padding:18px 20px 22px}
+  .t-card h3{font:400 26px/1.05 var(--serif);margin:0 0 6px}
+  .t-card .alias{font-size:13px;color:var(--oro-txt);font-weight:600;margin:0 0 10px}
+  .t-card p{margin:0 0 14px;font-size:15px;color:var(--tinta-2)}
+  .t-card a{font-weight:700;color:var(--chicle);font-size:15px}
+
+  /* probador */
+  .probador-sec{background:var(--leche)}
+  .probador{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .frasco{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;background:#FFD3E8;container-type:inline-size}
+  .frasco img{width:100%;height:100%;object-fit:cover}
+  .frasco .logo{position:absolute;left:49%;top:57%;width:18.5%;transform:translate(-50%,-50%);text-align:center;color:var(--lc,#2A1520);font:700 var(--fs,3.6cqw)/1 var(--lf,var(--f));letter-spacing:-.02em;word-break:break-word;pointer-events:none}
+  .frasco .logo small{display:block;font:600 1.05cqw/1.2 var(--f);letter-spacing:.06em;margin-top:.8cqw;opacity:.75}
+  .controles{display:grid;gap:18px;margin-top:26px}
+  .controles label{font-weight:700;font-size:14.5px;display:grid;gap:7px}
+  .controles input[type=text]{border:1px solid var(--tinta);border-radius:12px;padding:13px 16px;font-size:18px;color:var(--tinta);background:#fff}
+  .opc{display:flex;flex-wrap:wrap;gap:8px}
+  .opc button{border:1px solid var(--tinta);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
+  .opc button[aria-pressed=true]{background:var(--tinta);color:#fff}
+  .opc .col{width:34px;height:34px;padding:0;background:var(--c)}
+  .opc .col[aria-pressed=true]{outline:3px solid var(--oro);outline-offset:2px;background:var(--c)}
+  .nota{font-size:14px;color:var(--tinta-2);margin:16px 0 0}
+
+  /* catálogo */
+  .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .filtros button{border:1px solid var(--linea);background:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;font-size:14.5px}
+  .filtros button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+  .grid-prod{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .prod{background:#fff;border:1px solid var(--linea);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .prod[hidden]{display:none}
+  .prod .img{aspect-ratio:1;background:#FFD3E8;position:relative}
+  .prod .img > img{width:100%;height:100%;object-fit:cover}
+  .prod .moq{position:absolute;left:10px;top:10px;background:#fff;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
+  .prod .asi{position:absolute;right:10px;bottom:10px;width:34%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 2px 10px rgba(42,21,32,.2)}
+  .prod .asi img{width:100%;height:100%;object-fit:cover}
+  .prod .asi span{position:absolute;inset:auto 0 6px;text-align:center;color:#fff;font-size:10.5px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+  .prod-cuerpo{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+  .prod h3{font:700 17.5px/1.2 var(--f);margin:0 0 4px}
+  .prod .det{font-size:13.5px;color:var(--tinta-2);margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+  .chips span{font-size:12px;font-weight:600;background:var(--leche);border:1px solid var(--linea);border-radius:6px;padding:2px 8px}
+  .prod .pie-prod{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .precio{font-size:13px;color:var(--tinta-2);line-height:1.2}
+  .precio b{display:block;font-size:20px;color:var(--tinta);font-weight:800}
+  .anadir{border:1px solid var(--tinta);background:#fff;border-radius:999px;padding:9px 13px;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+  .anadir[aria-pressed=true]{background:var(--tinta);color:#fff}
+  .pedir-otro{margin-top:26px;background:var(--leche);border-radius:18px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .pedir-otro b{font:400 22px var(--serif);display:block}
+
+  /* serie para creadoras */
+  .serie{background:var(--tinta);color:#eadde2}
+  .serie h2{color:#fff}
+  .serie-cab{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:38px}
+  .serie-cab p{font-size:18px;margin:0;color:#d8c7ce}
+  .dias{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+  .dia{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#3d2531}
+  .dia img{width:100%;height:100%;object-fit:cover}
+  .dia .sw{position:absolute;inset:0;background:var(--c)}
+  .dia span{position:absolute;left:8px;right:8px;bottom:10px;color:#fff;font:400 15px/1.1 var(--serif);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .dia span small{display:block;font:600 11px var(--f)}
+  .incluye{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+  .incluye div{border-top:1px solid rgba(255,255,255,.2);padding-top:16px;font-size:15px}
+  .incluye b{display:block;color:#fff;font:400 21px/1.15 var(--serif);margin-bottom:4px}
+  .serie .acciones{margin-top:34px}
+
+  /* proceso */
+  .pasos-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:p}
+  .paso{counter-increment:p;border-top:1px solid var(--tinta);padding-top:16px}
+  .paso::before{content:"Paso " counter(p);display:block;font:600 13px var(--f);color:var(--oro-txt);margin-bottom:8px}
+  .paso b{display:block;font:400 23px/1.1 var(--serif);margin-bottom:6px}
+  .paso p{margin:0;font-size:14.5px;color:var(--tinta-2)}
+  .paso .t{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;background:var(--leche);border-radius:6px;padding:3px 8px}
+
+  /* china */
+  .china-sec{background:var(--leche)}
+  .china{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+  .china .foto{aspect-ratio:3/2;border-radius:22px;overflow:hidden;background:var(--linea)}
+  .china .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+  .china-txt > p{font-size:17px;max-width:46ch;margin:18px 0 0;color:var(--tinta-2)}
+  .checks{list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:12px}
+  .checks li{padding-left:30px;position:relative}
+  .checks li::before{content:"✦";position:absolute;left:4px;top:0;color:var(--oro)}
+
+  .tabla-t{width:100%;border-collapse:collapse;font-size:16px}
+  .tabla-t th,.tabla-t td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--linea)}
+  .tabla-t th{font-size:13.5px;color:var(--tinta-2);font-weight:600}
+  .tabla-t td:first-child{font-weight:700}
+
+  .faq-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:56px}
+  .faq details{border-bottom:1px solid var(--linea);padding:18px 0}
+  .faq summary{cursor:pointer;font:400 22px/1.25 var(--serif);list-style:none;display:flex;justify-content:space-between;gap:20px}
+  .faq summary::after{content:"+";font:400 26px/1 var(--f);color:var(--oro)}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{margin:10px 0 0;max-width:70ch;color:var(--tinta-2)}
+
+  .cierre{background:var(--nude)}
+  .cierre-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .cierre p{font-size:18px;max-width:42ch;margin:18px 0 0;color:var(--tinta-2)}
+  .form{background:#fff;border-radius:22px;padding:28px;display:grid;gap:13px}
+  .form label{font-size:14px;font-weight:700}
+  .form input,.form select{width:100%;padding:12px 16px;border:1px solid var(--linea);border-radius:12px;color:var(--tinta);background:var(--leche);margin-top:5px}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form small{color:var(--tinta-2)}
+  .form .lista{font-size:14px;background:var(--leche);border-radius:10px;padding:10px 12px;display:none}
+
+  footer{background:var(--tinta);color:#d8c7ce;padding:56px 0 32px;font-size:15px}
+  .pie{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
+  footer .marca{display:inline-block;margin-bottom:14px}
+  footer .marca img{height:64px}
+  footer h3{font:700 15px var(--f);color:#fff;margin:0 0 12px}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  footer a{text-decoration:none}
+  footer a:hover{color:#E9C77B}
+  .pagos{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .pagos span{background:#fff;color:var(--tinta);font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px}
+  .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  .burbuja{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:10px;background:#25D366;color:#073b1c;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px 12px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .burbuja svg{width:26px;height:26px}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (max-width:1000px){
+    .cab{grid-template-columns:auto 1fr;height:auto;padding:12px 0;gap:12px}
+    .buscar{grid-column:1/-1;grid-row:2;max-width:none}
+    .iconos{justify-self:end}.iconos span{display:none}
+    .portada .wrap,.probador,.china,.cierre-grid,.faq-grid,.serie-cab{grid-template-columns:1fr;gap:36px}
+    .ventajas ul{grid-template-columns:1fr 1fr}
+    .ventajas li:nth-child(3){border-left:0}
+    .ventajas li:nth-child(n+3){border-top:1px solid var(--linea)}
+    .tend{grid-template-columns:1fr 1fr}
+    .grid-prod{grid-template-columns:repeat(2,1fr)}
+    .pasos-grid{grid-template-columns:1fr 1fr}
+    .dias{grid-template-columns:repeat(7,42%);overflow-x:auto;scroll-snap-type:x mandatory}
+    .dia{scroll-snap-align:start}
+    .incluye{grid-template-columns:1fr}
+    .pie{grid-template-columns:1fr 1fr}
+    .aviso .lado{display:none}.aviso .wrap{justify-content:center;text-align:center}
+    .sec-cab{flex-direction:column;align-items:start}
+    .tabla-wrap{overflow-x:auto}
+  }
+  @media (max-width:560px){
+    .reels{gap:8px}.reel figcaption{font-size:14px;left:8px;right:8px}.reel .vistas{display:none}
+    .tend{grid-template-columns:1fr}
+    .grid-prod{gap:10px}.prod-cuerpo{padding:12px}
+    .prod .pie-prod{flex-direction:column;align-items:stretch}
+    .pasos-grid,.fila{grid-template-columns:1fr}
+    .ventajas li{padding:16px 12px;font-size:13.5px}
+    .burbuja span{display:none}.burbuja{padding:12px}
+  }
+
+  /* ===== v3.6: bloques de color, como las marcas de esmalte ===== */
+  :root{
+    --fucsia:#D81E6C;  /* color de marca, portada y cierre */
+    --vino:#4A1230;    /* fondo oscuro: ventajas, serie, pie */
+    --lila:#C3AEFF;    /* tendencias, como el cromo aurora */
+    --rosa:#FF9CC6;    /* probador, mismo mundo que el frasco */
+    --mango:#FFC23D;   /* botón principal y franja de pasos */
+    --esmeralda:#15584A;
+  }
+  .full{clip-path:inset(0 -100vmax)}
+  .aviso{background:var(--mango);color:var(--tinta)}
+  .aviso b,.aviso strong{color:var(--tinta)}
+
+  .portada{background:var(--fucsia);color:#fff}
+  .portada .ep{color:var(--mango)}
+  .portada p{color:#FFE1EC}
+  .portada .btn-chicle,.cierre .btn-chicle{background:var(--mango);color:var(--tinta)}
+  .portada .btn-chicle:hover{background:#FFD56F}
+  .portada .btn-borde{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+  .portada .btn-borde:hover{background:rgba(255,255,255,.14)}
+  .reel{box-shadow:0 14px 30px rgba(74,18,48,.35)}
+
+  .ventajas{background:var(--vino)}
+  .ventajas ul{border-bottom:0}
+  .ventajas li{color:#E7C9D6}
+  .ventajas li + li{border-left-color:rgba(255,255,255,.16)}
+  .ventajas b{color:#fff}
+
+  #tendencias{background:var(--lila);box-shadow:0 0 0 100vmax var(--lila)}
+  #tendencias .ep,#probador .ep,#como .ep{color:var(--vino)}
+  #tendencias .sec-cab p,#probador p{color:var(--tinta)}
+  .t-card{border:0}
+  .t-card .alias{color:#7A3C9E}
+  .t-card a{color:var(--fucsia)}
+
+  .probador-sec{background:var(--rosa)}
+  .frasco{box-shadow:0 12px 30px rgba(74,18,48,.18)}
+  .controles input[type=text],.opc button:not(.col){background:#fff}
+
+  #catalogo .ep{color:var(--fucsia)}
+  .filtros button[aria-pressed=true]{background:var(--fucsia);border-color:var(--fucsia)}
+  .prod .moq{background:var(--mango)}
+  .anadir[aria-pressed=true]{background:var(--fucsia);border-color:var(--fucsia)}
+  .iconos .n{background:var(--fucsia)}
+  .pedir-otro{background:var(--mango)}
+
+  .serie{background:var(--vino)}
+  .serie .ep{color:var(--mango)}
+  .serie .btn-chicle{background:var(--mango);color:var(--tinta)}
+
+  #como{background:var(--mango);box-shadow:0 0 0 100vmax var(--mango)}
+  #como .sec-cab p,.paso p{color:var(--tinta)}
+  .paso::before{color:var(--vino)}
+  .paso .t{background:#fff}
+
+  .china-sec{background:var(--esmeralda);color:#fff}
+  .china-sec h2{color:#fff}
+  .china-sec .ep{color:var(--mango)}
+  .china-txt > p{color:#D3E9E1}
+  .checks li::before{color:var(--mango)}
+  .china-sec .btn-tinta{background:var(--mango);color:var(--tinta)}
+
+  #tiempos .ep,#faq .ep{color:var(--fucsia)}
+  .faq summary::after{color:var(--fucsia)}
+
+  .cierre{background:var(--fucsia);color:#fff}
+  .cierre h2{color:#fff}
+  .cierre p{color:#FFE1EC}
+  .cierre .form{color:var(--tinta)}
+  .cierre .form small{color:var(--tinta-2)}
+  .cierre .form button[type=submit],.cierre .form .btn{background:var(--vino);color:#fff}
+
+  footer{background:var(--vino)}
+
+  /* ===== v3.7: press-on con foto en mano y fila de uñas ===== */
+  .prod .cod{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;color:var(--tinta-2)}
+  .prod .tips{background:#fff;border-bottom:1px solid var(--linea);padding:8px 10px}
+  .prod .tips img{display:block;width:100%;height:56px;object-fit:contain}
+
+  /* ===== v3.8: tienda — precio, cantidad y carrito en cada producto ===== */
+  .compra{margin-top:auto;display:grid;gap:9px}
+  .precio-fila{display:flex;align-items:baseline;gap:6px}
+  .precio-fila b{font-size:22px;font-weight:800;color:var(--tinta)}
+  .precio-fila span{font-size:13px;color:var(--tinta-2)}
+  .cant{display:grid;grid-template-columns:38px 1fr 38px;border:1.5px solid var(--tinta);border-radius:999px;overflow:hidden;height:40px}
+  .cant button{border:0;background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--tinta)}
+  .cant button:hover{background:var(--leche)}
+  .cant input{border:0;text-align:center;font:700 16px var(--f);color:var(--tinta);width:100%;min-width:0;-moz-appearance:textfield}
+  .cant input::-webkit-outer-spin-button,.cant input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .subtotal{margin:0;font-size:13.5px;color:var(--tinta-2)}
+  .subtotal b{color:var(--tinta)}
+  .comprar{border:0;border-radius:999px;background:var(--fucsia);color:#fff;font:700 15px var(--f);padding:12px 10px;cursor:pointer}
+  .comprar:hover{background:#B9175A}
+  .comprar.en{background:var(--vino)}
+  .barra-carrito{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:39;display:flex;align-items:center;gap:16px;background:var(--tinta);color:#fff;padding:10px 10px 10px 22px;border-radius:999px;box-shadow:0 10px 28px rgba(42,21,32,.35);font-weight:600;font-size:15px;max-width:calc(100% - 120px)}
+  .barra-carrito[hidden]{display:none}
+  .barra-carrito .btn{padding:11px 18px;white-space:nowrap}
+  .form .lista table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .form .lista td{padding:3px 0}.form .lista td:last-child{text-align:right;font-weight:700}
+  .form .lista tr.tot td{border-top:1px solid var(--linea);padding-top:6px;font-size:15px}
+  @media (max-width:560px){.precio-fila b{font-size:19px}.cant{grid-template-columns:32px 1fr 32px}.barra-carrito{left:12px;right:84px;transform:none;max-width:none;font-size:13px;padding-left:14px;gap:8px}.barra-carrito .btn{padding:10px 12px;font-size:13px}}
+
+  /* ===== v3.9: categorías con conteo y panel de pedido (WhatsApp + Google Sheet) ===== */
+  .filtros-tit{margin:0 0 8px;font-weight:700;font-size:14px}
+  .filtros button .num{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;opacity:.65}
+  .velo{position:fixed;inset:0;background:rgba(42,21,32,.45);z-index:60}
+  .pedido{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:61;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(42,21,32,.25)}
+  .pedido[hidden],.velo[hidden]{display:none}
+  .pedido-cab{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--linea)}
+  .pedido-cab h2{font-size:30px}
+  .cerrar{border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:var(--tinta)}
+  .pedido-cuerpo{overflow-y:auto;padding:18px 22px 28px;display:grid;gap:14px;align-content:start}
+  .aviso-pago{margin:0;background:var(--mango);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45}
+  .items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .item{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--linea);padding-bottom:10px}
+  .item img{width:58px;height:58px;border-radius:10px;object-fit:cover}
+  .item b{display:block;font-size:14.5px;line-height:1.2}
+  .item small{color:var(--tinta-2);font-size:12.5px}
+  .item .cant{height:32px;grid-template-columns:28px 52px 28px;margin-top:6px;width:max-content}
+  .item .cant input{font-size:14px}
+  .item .der{text-align:right;font-weight:800;font-size:15px}
+  .item .quitar{display:block;margin-top:6px;border:0;background:none;color:var(--fucsia);font-size:12.5px;font-weight:700;cursor:pointer;padding:0}
+  .vacio{margin:0;color:var(--tinta-2);font-size:15px}
+  .tot-fila{display:flex;justify-content:space-between;align-items:baseline;font-size:16px}
+  .tot-fila b{font-size:24px}
+  .nota-tot{margin:-10px 0 0;font-size:12.5px;color:var(--tinta-2)}
+  .pedido-form{display:grid;gap:10px;border-top:1px solid var(--linea);padding-top:14px}
+  .pedido-form label{font-size:13.5px;font-weight:700}
+  .pedido-form input,.pedido-form select{width:100%;padding:11px 14px;border:1px solid var(--linea);border-radius:12px;background:var(--leche);margin-top:4px;font:inherit;font-weight:400}
+  .pedido-form .fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-wa{display:flex;justify-content:center;align-items:center;gap:10px;border:0;border-radius:999px;background:#25D366;color:#073b1c;font:800 16px var(--f);padding:15px 14px;cursor:pointer;margin-top:4px}
+  .btn-wa svg{width:21px;height:21px}
+  .btn-wa:disabled{opacity:.5;cursor:not-allowed}
+  .pedido-form small{color:var(--tinta-2);text-align:center}
+  .pedido-form[hidden],.listo[hidden],.vacio[hidden]{display:none}
+  .listo{background:var(--leche);border-radius:16px;padding:18px}
+  .listo p{margin:0 0 10px}
+  .listo-tit{font:400 24px/1.15 var(--serif)}
+  .listo a{color:var(--fucsia);font-weight:700}
+  .idioma{display:inline-flex;align-self:center;border:1.5px solid currentColor;border-radius:999px;overflow:hidden;font-weight:700;font-size:13px;line-height:1;flex:none}.idioma a{padding:6px 9px;text-decoration:none;color:inherit;display:block}.idioma a[aria-current]{background:#2A1520;color:#fff}.idioma a:focus-visible{outline:2px solid #D81E6C;outline-offset:-2px}
+  .iconos .idioma a{display:block}
+:root{color-scheme:light}
+</style>
+<style>
+  /* ===== nosotros.html ===== */
+  .intro{background:var(--fucsia);color:#fff;padding:64px 0 72px}
+  .intro .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+  .intro .ep{color:var(--mango)}
+  .intro h1{font-size:clamp(44px,5vw,74px);line-height:.98;margin:0 0 22px}
+  .intro p{font-size:19px;max-width:40ch;margin:0 0 28px;color:#FFE1EC}
+  .foto{border-radius:22px;overflow:hidden;aspect-ratio:3/2;background:var(--nude)}
+  .foto img{width:100%;height:100%;object-fit:cover}
+  .hacemos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .hacemos div{background:#fff;border-radius:18px;padding:22px 22px 24px}
+  .hacemos b{display:block;font:400 24px/1.1 var(--serif);margin-bottom:8px}
+  .hacemos p{margin:0;font-size:15px;color:var(--tinta-2)}
+  #hacemos{background:var(--lila)}
+  .dif{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--tinta)}
+  .dif div{padding:22px 24px 26px 0;border-bottom:1px solid var(--linea)}
+  .dif b{display:block;font:400 23px/1.15 var(--serif);margin-bottom:8px}
+  .dif p{margin:0;font-size:15px;color:var(--tinta-2);max-width:34ch}
+  .comparar{width:100%;border-collapse:separate;border-spacing:0;font-size:16px;background:#fff;border-radius:18px;overflow:hidden}
+  .comparar th,.comparar td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--linea);vertical-align:top}
+  .comparar thead th{font-size:14px;background:var(--leche)}
+  .comparar thead th:last-child{background:var(--mango)}
+  .comparar td:first-child{font-weight:700;width:22%}
+  .comparar td:nth-child(2){color:var(--tinta-2)}
+  .comparar td:last-child{font-weight:600}
+  .comparar tr:last-child td{border-bottom:0}
+  .pasos-n{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:p}
+  .pasos-n li{counter-increment:p;border-top:2px solid var(--tinta);padding-top:14px}
+  .pasos-n li::before{content:counter(p);display:block;font:400 34px/1 var(--serif);color:var(--fucsia);margin-bottom:8px}
+  .pasos-n b{display:block;font:400 21px/1.15 var(--serif);margin-bottom:6px}
+  .pasos-n p{margin:0;font-size:14.5px;color:var(--tinta-2)}
+  .dos-fotos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+  .dos-fotos figure{margin:0}
+  .dos-fotos figcaption{font-size:14px;color:var(--tinta-2);margin-top:8px}
+  .promesas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+  .promesas div{border-top:1px solid rgba(255,255,255,.25);padding-top:14px}
+  .promesas b{display:block;color:#fff;font:400 22px/1.15 var(--serif);margin-bottom:6px}
+  .final{background:var(--vino);color:#E7C9D6}
+  .final h2{color:#fff}
+  .final .acciones{margin-top:34px}
+  .btn-wa2{background:#25D366;color:#073b1c}
+  @media (max-width:1000px){.dif{grid-template-columns:1fr 1fr}.intro .wrap{grid-template-columns:1fr}.hacemos{grid-template-columns:1fr 1fr}.pasos-n{grid-template-columns:1fr 1fr}.promesas{grid-template-columns:1fr}}
+  @media (max-width:560px){.dif,.hacemos,.pasos-n,.dos-fotos{grid-template-columns:1fr}.comparar{font-size:14px}.comparar th,.comparar td{padding:12px 10px}}
+</style>
+</head>
+<body>
+
+<div class="aviso">
+  <div class="wrap">
+    <div>✨ Orders <b>from 50 pieces</b> · We ship to Mexico, Colombia, Peru, Chile, Argentina, Brazil and Spain</div>
+    <div class="lado"><a href="marca-v322-en.html#como">How it works</a><a href="marca-v322-en.html#faq">Questions</a><a href="marca-v322-en.html#cotizar">WhatsApp</a></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap cab">
+    <a class="marca" href="#"><img src="img/logo/alginra-cabecera.svg" alt="Alginra Pro Beauty" width="140" height="68"></a>
+    <form class="buscar" role="search" onsubmit="event.preventDefault()">
+      <label class="sr" for="q">Search the catalog</label>
+      <input id="q" type="search" placeholder="Search: magnetic, chrome aurora, baby white, dual forms…">
+      <button type="submit">Search</button>
+    </form>
+    <nav class="iconos" aria-label="Your account">
+      <div class="idioma" role="group" aria-label="Idioma / Language"><a data-l="es" data-x href="nosotros.html" lang="es">ES</a><a data-l="en" href="nosotros-en.html" lang="en" aria-current="true">EN</a></div>
+      <a href="marca-v322-en.html#catalogo"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg><span>Cart</span></a>
+      <a href="marca-v322-en.html#cotizar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Log in</span></a>
+    </nav>
+  </div>
+  <nav class="menu" aria-label="Sections">
+    <ul class="wrap">
+      <li><a href="marca-v322-en.html#tendencias">Trends</a></li>
+      <li><a href="marca-v322-en.html#probador">Build your brand</a></li>
+      <li><a href="marca-v322-en.html#catalogo">Gel and magnetic</a></li>
+      <li><a href="marca-v322-en.html#catalogo">Chromes and powders</a></li>
+      <li><a href="marca-v322-en.html#catalogo">Builder and forms</a></li>
+      <li><a href="marca-v322-en.html#catalogo">Lashes</a></li>
+      <li><a href="marca-v322-en.html#catalogo">Packaging</a></li>
+      <li><a href="marca-v322-en.html#serie">For creators</a></li>
+      <li><a class="dest" href="nosotros-en.html" aria-current="page">About us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <div>
+        <span class="ep">About us</span>
+        <h1>We're your buying team <em>in China.</em></h1>
+        <p>We help nail creators and small brands in Latin America and Spain have their own products. We find the product, negotiate small orders, add your logo, check the quality and ship it to your country. You talk to us in Spanish, on WhatsApp.</p>
+        <div class="acciones">
+          <a class="btn btn-chicle wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Talk to a person</a>
+          <a class="btn btn-borde" style="color:#fff;box-shadow:inset 0 0 0 1.5px #fff" href="marca-v322-en.html#catalogo">See the catalog</a>
+        </div>
+      </div>
+      <!-- Foto generada con IA: reemplazar por una foto real de la sala de muestras -->
+      <div class="foto"><img src="img/nosotros/equipo.jpg" alt="Showroom with a wall of thousands of nail colors and display cases with gel bottles"></div>
+    </div>
+  </section>
+
+  <section class="sec full" id="hacemos">
+    <div class="wrap">
+      <div class="sec-cab"><div><h2>What we do for you</h2><p>Everything that happens between your idea and the box that arrives at your door.</p></div></div>
+      <div class="hacemos">
+        <div><b>We find the product</b><p>If you saw something in a reel, send us the screenshot. We'll find it and send you options and a price.</p></div>
+        <div><b>We accept small orders</b><p>You can start from 50 pieces and grow at your own pace.</p></div>
+        <div><b>We add your brand</b><p>Your logo on the bottle, the box and the card. We send you the design to approve before we make it.</p></div>
+        <div><b>We check the quality</b><p>We open your order before shipping it and send you photos or a video so you can see what you'll get.</p></div>
+        <div><b>We combine everything in one shipment</b><p>If you order several products, we gather them and send them together, in a single shipment.</p></div>
+        <div><b>We deliver it to you</b><p>We ship to your country and explain what customs asks for, so there are no surprises.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="sec-cab"><div><h2>What makes us <em>different</em></h2><p>Why creators starting their brand work with us.</p></div></div>
+    <div class="dif">
+      <div><b>You talk to a person, in Spanish</b><p>No bots or endless forms. Someone on the team replies on WhatsApp.</p></div>
+      <div><b>You start small</b><p>From 50 pieces, with your logo. Test your brand without filling your home with boxes.</p></div>
+      <div><b>We see your order in person</b><p>We're in China. We go to the factory, check your product and send you photos before shipping.</p></div>
+      <div><b>What's trending, first</b><p>We follow Brazil and Latin America reels every week and bring those products to the catalog.</p></div>
+      <div><b>One order, one payment, one shipment</b><p>Gel, powders, press-on and boxes together in a single order. You pay in dollars through Payoneer.</p></div>
+      <div><b>You know the total before you pay</b><p>We give you the final price with shipping before you send a single dollar.</p></div>
+    </div>
+  </section>
+
+  <section class="sec china-sec">
+    <div class="wrap china">
+      <!-- Foto generada con IA: reemplazar por una foto real de una visita -->
+      <div class="foto"><img src="img/nosotros/fabrica.jpg" alt="Production floor with three gel filling lines and workers in uniform" loading="lazy"></div>
+      <div class="china-txt">
+        <span class="ep">Quality</span>
+        <h2>We go in person <em>to see where it's made</em></h2>
+        <p>We're in China, so we don't choose from photos. Before putting a product in the catalog:</p>
+        <ul class="checks">
+          <li>We visit the place where it's made in person and see how they work.</li>
+          <li>We ask for the product's technical sheet (MSDS).</li>
+          <li>For Europe, only TPO-free formulas. We also have HEMA-free options.</li>
+          <li>We test a sample before offering the product.</li>
+          <li>We check again during the production of your order, not just at the start.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="proceso">
+    <div class="sec-cab"><div><h2>How we work</h2><p>You always talk to a person. Nothing is bought until you agree.</p></div></div>
+    <ol class="pasos-n">
+      <li><b>You choose</b><p>In the catalog, or send us your idea or a screenshot of a reel.</p></li>
+      <li><b>We confirm on WhatsApp</b><p>Someone on our team tells you the final price, shipping and timelines.</p></li>
+      <li><b>You pay through Payoneer</b><p>We send you a payment link: Visa or Mastercard card, or bank transfer.</p></li>
+      <li><b>We buy and check</b><p>We buy or make your order and check it. We send you photos.</p></li>
+      <li><b>We pack and ship</b><p>We pack it carefully and give you the tracking number.</p></li>
+    </ol>
+    <div class="dos-fotos">
+      <!-- Fotos generadas con IA: reemplazar por fotos reales -->
+      <figure><div class="foto"><img src="img/nosotros/revision.jpg" alt="Quality control area with two rows of workers checking nails and bottles" loading="lazy"></div><figcaption>Quality control: every order is checked before it leaves.</figcaption></figure>
+      <figure><div class="foto"><img src="img/nosotros/empaque.jpg" alt="Warehouse with tall shelving and pallets ready for export" loading="lazy"></div><figcaption>Warehouse and dispatch: your order leaves together, in a single shipment.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec final">
+    <div class="wrap">
+      <h2>What we promise you</h2>
+      <div class="promesas">
+        <div><b>Clear price before you pay</b>You know the total with shipping before you send a single dollar.</div>
+        <div><b>Photos before shipping</b>You see your finished order before it leaves China.</div>
+        <div><b>A person who replies</b>We message you on WhatsApp, in Spanish, in less than one business day.</div>
+      </div>
+      <div class="acciones">
+        <a class="btn btn-wa2 wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Talk to a person</a>
+        <a class="btn btn-borde" style="color:#fff;box-shadow:inset 0 0 0 1.5px #fff" href="marca-v322-en.html#catalogo">See the catalog</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie">
+      <div>
+        <a class="marca" href="#"><img src="img/logo/alginra-cabecera-blanco.svg" alt="Alginra Pro Beauty" width="140" height="68"></a>
+        <p style="max-width:36ch;margin:0">We make and ship nail and lash products with your brand, from China to Latin America, Brazil and Spain.</p>
+        <div class="pagos" aria-label="Payment methods"><span>Payoneer</span><span>VISA</span><span>Mastercard</span><span>Bank transfer</span></div>
+      </div>
+      <div><h3>Catalog</h3><ul><li><a href="marca-v322-en.html#tendencias">Trends</a></li><li><a href="marca-v322-en.html#catalogo">Gel and magnetic</a></li><li><a href="marca-v322-en.html#catalogo">Chromes and 3D</a></li><li><a href="marca-v322-en.html#catalogo">Packaging</a></li></ul></div>
+      <div><h3>How we work</h3><ul><li><a href="marca-v322-en.html#como">Process</a></li><li><a href="marca-v322-en.html#tiempos">Minimums and timelines</a></li><li><a href="marca-v322-en.html#faq">Questions</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="marca-v322-en.html#cotizar">WhatsApp</a></li><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Alginra Pro Beauty</span><span><a href="#">Legal notice</a> · <a href="#">Privacy</a></span></div>
+  </div>
+</footer>
+<a class="burbuja" id="ayuda" href="#cotizar" target="_blank" rel="noopener" aria-label="Talk to a person on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Talk to a person</span></a>
+<script>
+  const WHATSAPP='886912168947'; // +886 912-168-947
+  const wa=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hi, I need help')}`;
+  document.querySelectorAll('.wa-link,#ayuda').forEach(a=>a.href=wa);
+</script>
+<script>(()=>{const K='surtido-idioma',L=document.documentElement.lang.slice(0,2);const ir=a=>a.getAttribute('href').split('#')[0]+location.hash;document.querySelectorAll('.idioma a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();try{localStorage.setItem(K,a.dataset.l)}catch(_){}location.href=ir(a)}));let p;try{p=localStorage.getItem(K)}catch(_){}if(p&&p!==L){const a=document.querySelector('.idioma a[data-l="'+p+'"]');if(a)location.replace(ir(a))}})()</script>
+</body>
+</html>

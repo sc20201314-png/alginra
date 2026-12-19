@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alginra Pro Beauty | What you film this week, with your brand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=DM+Serif+Display:ital@0;1&family=Playfair+Display:ital,wght@1,600&family=Caveat+Brush&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --leche:#FBF6F3;   /* blanco lechoso, el tono que más se pide */
+    --nude:#F3DED7;
+    --linea:#EADBD4;
+    --oro:#B8893A;     /* champán, como el magnético dorado */
+    --oro-txt:#7E5A1C;
+    --tinta:#2A1520;   /* ciruela casi negra */
+    --tinta-2:#6E5560;
+    --chicle:#E8327C;
+    --aurora:#DCE3FB;
+    --serif:"DM Serif Display", Georgia, serif;
+    --f:"Bricolage Grotesque", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--tinta);font:400 16px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;color:transparent}
+  a{color:inherit}
+  button,input,select{font:inherit}
+  :focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+  .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  .aviso{background:var(--tinta);color:#f3e6ea;font-size:14px}
+  .aviso .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
+  .aviso b{color:#E9C77B;font-weight:600}
+  .aviso .lado{display:flex;gap:18px}
+  .aviso .lado a{text-decoration:none}
+
+  header{background:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid var(--linea)}
+  .cab{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;height:74px}
+  .marca{display:block;line-height:0;text-decoration:none}
+  .marca img{display:block;height:60px;width:auto}
+  .buscar{display:flex;max-width:520px;width:100%;justify-self:center;border:1px solid var(--linea);background:var(--leche);border-radius:999px;overflow:hidden}
+  .buscar input{flex:1;border:0;padding:12px 18px;color:var(--tinta);background:transparent;min-width:0}
+  .buscar button{border:0;background:var(--tinta);color:#fff;padding:0 20px;cursor:pointer;font-weight:600}
+  .iconos{display:flex;gap:22px;align-items:center;font-size:13px}
+  .iconos a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;position:relative}
+  .iconos svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6}
+  .iconos .n{position:absolute;top:-6px;right:2px;background:var(--chicle);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px;font-style:normal}
+  .menu ul{display:flex;gap:28px;list-style:none;margin:0 auto;padding:0;height:46px;align-items:center;font-size:15px;overflow-x:auto;white-space:nowrap}
+  .menu a{text-decoration:none}
+  .menu a:hover{color:var(--chicle)}
+  .menu .dest{color:var(--oro-txt);font-weight:700}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-decoration:none;font:600 16px/1 var(--f);padding:16px 24px;border-radius:999px;border:0;transition:background .15s}
+  .btn-chicle{background:var(--chicle);color:#fff}
+  .btn-chicle:hover{background:#C9246A}
+  .btn-tinta{background:var(--tinta);color:#fff}
+  .btn-borde{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+  .btn-borde:hover{background:var(--leche)}
+  .btn svg{width:19px;height:19px}
+
+  h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:0}
+  h2{font-size:clamp(34px,3.6vw,52px);line-height:1.02}
+  h2 em,h1 em{font-style:italic}
+  .sec{padding:88px 0}
+  section[id]{scroll-margin-top:124px}
+  .sec-cab{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+  .sec-cab p{margin:12px 0 0;color:var(--tinta-2);max-width:54ch;font-size:17px}
+  .ep{display:inline-block;font:600 13px var(--f);color:var(--oro-txt);margin-bottom:12px}
+
+  /* portada: como un perfil de reels */
+  .portada{background:var(--leche);padding:56px 0 64px;overflow:hidden}
+  .portada .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+  .portada h1{font-size:clamp(46px,5vw,78px);line-height:.98;margin:0 0 22px}
+  .portada p{font-size:19px;max-width:36ch;margin:0 0 30px;color:var(--tinta-2)}
+  .acciones{display:flex;flex-wrap:wrap;gap:12px}
+  .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+  .reel{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--nude);margin:0}
+  .reel:nth-child(2){margin-top:44px}
+  .reel img{width:100%;height:100%;object-fit:cover}
+  .reel figcaption{position:absolute;left:12px;right:12px;bottom:14px;color:#fff;font:400 19px/1.1 var(--serif);text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .reel figcaption small{display:block;font:600 12px var(--f);margin-bottom:4px;letter-spacing:.02em}
+  .reel .vistas{position:absolute;left:12px;top:12px;color:#fff;font-size:12.5px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;gap:5px;align-items:center}
+  .reel .vistas::before{content:"";border-left:8px solid #fff;border-block:5px solid transparent}
+
+  .ventajas ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--linea)}
+  .ventajas li{padding:22px 20px;font-size:14.5px;line-height:1.35;color:var(--tinta-2)}
+  .ventajas li + li{border-left:1px solid var(--linea)}
+  .ventajas b{display:block;font:400 21px/1.15 var(--serif);color:var(--tinta);margin-bottom:3px}
+
+  /* tendencias */
+  .tend{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .t-card{background:#fff;border:1px solid var(--linea);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+  .t-card .img{aspect-ratio:4/5;background:var(--nude)}
+  .t-card img{width:100%;height:100%;object-fit:cover}
+  .t-cuerpo{padding:18px 20px 22px}
+  .t-card h3{font:400 26px/1.05 var(--serif);margin:0 0 6px}
+  .t-card .alias{font-size:13px;color:var(--oro-txt);font-weight:600;margin:0 0 10px}
+  .t-card p{margin:0 0 14px;font-size:15px;color:var(--tinta-2)}
+  .t-card a{font-weight:700;color:var(--chicle);font-size:15px}
+
+  /* probador */
+  .probador-sec{background:var(--leche)}
+  .probador{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .frasco{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;background:#FFD3E8;container-type:inline-size}
+  .frasco img{width:100%;height:100%;object-fit:cover}
+  .frasco .logo{position:absolute;left:49%;top:57%;width:18.5%;transform:translate(-50%,-50%);text-align:center;color:var(--lc,#2A1520);font:700 var(--fs,3.6cqw)/1 var(--lf,var(--f));letter-spacing:-.02em;word-break:break-word;pointer-events:none}
+  .frasco .logo small{display:block;font:600 1.05cqw/1.2 var(--f);letter-spacing:.06em;margin-top:.8cqw;opacity:.75}
+  .controles{display:grid;gap:18px;margin-top:26px}
+  .controles label{font-weight:700;font-size:14.5px;display:grid;gap:7px}
+  .controles input[type=text]{border:1px solid var(--tinta);border-radius:12px;padding:13px 16px;font-size:18px;color:var(--tinta);background:#fff}
+  .opc{display:flex;flex-wrap:wrap;gap:8px}
+  .opc button{border:1px solid var(--tinta);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
+  .opc button[aria-pressed=true]{background:var(--tinta);color:#fff}
+  .opc .col{width:34px;height:34px;padding:0;background:var(--c)}
+  .opc .col[aria-pressed=true]{outline:3px solid var(--oro);outline-offset:2px;background:var(--c)}
+  .nota{font-size:14px;color:var(--tinta-2);margin:16px 0 0}
+
+  /* catálogo */
+  .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .filtros button{border:1px solid var(--linea);background:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;font-size:14.5px}
+  .filtros button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+  .grid-prod{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .prod{background:#fff;border:1px solid var(--linea);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .prod[hidden]{display:none}
+  .prod .img{aspect-ratio:1;background:#FFD3E8;position:relative}
+  .prod .img > img{width:100%;height:100%;object-fit:cover}
+  .prod .moq{position:absolute;left:10px;top:10px;background:#fff;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
+  .prod .asi{position:absolute;right:10px;bottom:10px;width:34%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 2px 10px rgba(42,21,32,.2)}
+  .prod .asi img{width:100%;height:100%;object-fit:cover}
+  .prod .asi span{position:absolute;inset:auto 0 6px;text-align:center;color:#fff;font-size:10.5px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+  .prod-cuerpo{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+  .prod h3{font:700 17.5px/1.2 var(--f);margin:0 0 4px}
+  .prod .det{font-size:13.5px;color:var(--tinta-2);margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+  .chips span{font-size:12px;font-weight:600;background:var(--leche);border:1px solid var(--linea);border-radius:6px;padding:2px 8px}
+  .prod .pie-prod{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .precio{font-size:13px;color:var(--tinta-2);line-height:1.2}
+  .precio b{display:block;font-size:20px;color:var(--tinta);font-weight:800}
+  .anadir{border:1px solid var(--tinta);background:#fff;border-radius:999px;padding:9px 13px;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+  .anadir[aria-pressed=true]{background:var(--tinta);color:#fff}
+  .pedir-otro{margin-top:26px;background:var(--leche);border-radius:18px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .pedir-otro b{font:400 22px var(--serif);display:block}
+
+  /* serie para creadoras */
+  .serie{background:var(--tinta);color:#eadde2}
+  .serie h2{color:#fff}
+  .serie-cab{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:38px}
+  .serie-cab p{font-size:18px;margin:0;color:#d8c7ce}
+  .dias{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+  .dia{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#3d2531}
+  .dia img{width:100%;height:100%;object-fit:cover}
+  .dia .sw{position:absolute;inset:0;background:var(--c)}
+  .dia span{position:absolute;left:8px;right:8px;bottom:10px;color:#fff;font:400 15px/1.1 var(--serif);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .dia span small{display:block;font:600 11px var(--f)}
+  .incluye{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+  .incluye div{border-top:1px solid rgba(255,255,255,.2);padding-top:16px;font-size:15px}
+  .incluye b{display:block;color:#fff;font:400 21px/1.15 var(--serif);margin-bottom:4px}
+  .serie .acciones{margin-top:34px}
+
+  /* proceso */
+  .pasos-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:p}
+  .paso{counter-increment:p;border-top:1px solid var(--tinta);padding-top:16px}
+  .paso::before{content:"Paso " counter(p);display:block;font:600 13px var(--f);color:var(--oro-txt);margin-bottom:8px}
+  .paso b{display:block;font:400 23px/1.1 var(--serif);margin-bottom:6px}
+  .paso p{margin:0;font-size:14.5px;color:var(--tinta-2)}
+  .paso .t{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;background:var(--leche);border-radius:6px;padding:3px 8px}
+
+  /* china */
+  .china-sec{background:var(--leche)}
+  .china{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+  .china .foto{aspect-ratio:3/2;border-radius:22px;overflow:hidden;background:var(--linea)}
+  .china .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+  .china-txt > p{font-size:17px;max-width:46ch;margin:18px 0 0;color:var(--tinta-2)}
+  .checks{list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:12px}
+  .checks li{padding-left:30px;position:relative}
+  .checks li::before{content:"✦";position:absolute;left:4px;top:0;color:var(--oro)}
+
+  .tabla-t{width:100%;border-collapse:collapse;font-size:16px}
+  .tabla-t th,.tabla-t td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--linea)}
+  .tabla-t th{font-size:13.5px;color:var(--tinta-2);font-weight:600}
+  .tabla-t td:first-child{font-weight:700}
+
+  .faq-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:56px}
+  .faq details{border-bottom:1px solid var(--linea);padding:18px 0}
+  .faq summary{cursor:pointer;font:400 22px/1.25 var(--serif);list-style:none;display:flex;justify-content:space-between;gap:20px}
+  .faq summary::after{content:"+";font:400 26px/1 var(--f);color:var(--oro)}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{margin:10px 0 0;max-width:70ch;color:var(--tinta-2)}
+
+  .cierre{background:var(--nude)}
+  .cierre-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .cierre p{font-size:18px;max-width:42ch;margin:18px 0 0;color:var(--tinta-2)}
+  .form{background:#fff;border-radius:22px;padding:28px;display:grid;gap:13px}
+  .form label{font-size:14px;font-weight:700}
+  .form input,.form select{width:100%;padding:12px 16px;border:1px solid var(--linea);border-radius:12px;color:var(--tinta);background:var(--leche);margin-top:5px}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form small{color:var(--tinta-2)}
+  .form .lista{font-size:14px;background:var(--leche);border-radius:10px;padding:10px 12px;display:none}
+
+  footer{background:var(--tinta);color:#d8c7ce;padding:56px 0 32px;font-size:15px}
+  .pie{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
+  footer .marca{display:inline-block;margin-bottom:14px}
+  footer .marca img{height:64px}
+  footer h3{font:700 15px var(--f);color:#fff;margin:0 0 12px}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  footer a{text-decoration:none}
+  footer a:hover{color:#E9C77B}
+  .pagos{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .pagos span{background:#fff;color:var(--tinta);font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px}
+  .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  .burbuja{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:10px;background:#25D366;color:#073b1c;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px 12px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .burbuja svg{width:26px;height:26px}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (max-width:1000px){
+    .cab{grid-template-columns:auto 1fr;height:auto;padding:12px 0;gap:12px}
+    .buscar{grid-column:1/-1;grid-row:2;max-width:none}
+    .iconos{justify-self:end}.iconos span{display:none}
+    .portada .wrap,.probador,.china,.cierre-grid,.faq-grid,.serie-cab{grid-template-columns:1fr;gap:36px}
+    .ventajas ul{grid-template-columns:1fr 1fr}
+    .ventajas li:nth-child(3){border-left:0}
+    .ventajas li:nth-child(n+3){border-top:1px solid var(--linea)}
+    .tend{grid-template-columns:1fr 1fr}
+    .grid-prod{grid-template-columns:repeat(2,1fr)}
+    .pasos-grid{grid-template-columns:1fr 1fr}
+    .dias{grid-template-columns:repeat(7,42%);overflow-x:auto;scroll-snap-type:x mandatory}
+    .dia{scroll-snap-align:start}
+    .incluye{grid-template-columns:1fr}
+    .pie{grid-template-columns:1fr 1fr}
+    .aviso .lado{display:none}.aviso .wrap{justify-content:center;text-align:center}
+    .sec-cab{flex-direction:column;align-items:start}
+    .tabla-wrap{overflow-x:auto}
+  }
+  @media (max-width:560px){
+    .reels{gap:8px}.reel figcaption{font-size:14px;left:8px;right:8px}.reel .vistas{display:none}
+    .tend{grid-template-columns:1fr}
+    .grid-prod{gap:10px}.prod-cuerpo{padding:12px}
+    .prod .pie-prod{flex-direction:column;align-items:stretch}
+    .pasos-grid,.fila{grid-template-columns:1fr}
+    .ventajas li{padding:16px 12px;font-size:13.5px}
+    .burbuja span{display:none}.burbuja{padding:12px}
+  }
+
+  /* ===== v3.6: bloques de color, como las marcas de esmalte ===== */
+  :root{
+    --fucsia:#D81E6C;  /* color de marca, portada y cierre */
+    --vino:#4A1230;    /* fondo oscuro: ventajas, serie, pie */
+    --lila:#C3AEFF;    /* tendencias, como el cromo aurora */
+    --rosa:#FF9CC6;    /* probador, mismo mundo que el frasco */
+    --mango:#FFC23D;   /* botón principal y franja de pasos */
+    --esmeralda:#15584A;
+  }
+  .full{clip-path:inset(0 -100vmax)}
+  .aviso{background:var(--mango);color:var(--tinta)}
+  .aviso b,.aviso strong{color:var(--tinta)}
+
+  .portada{background:var(--fucsia);color:#fff}
+  .portada .ep{color:var(--mango)}
+  .portada p{color:#FFE1EC}
+  .portada .btn-chicle,.cierre .btn-chicle{background:var(--mango);color:var(--tinta)}
+  .portada .btn-chicle:hover{background:#FFD56F}
+  .portada .btn-borde{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+  .portada .btn-borde:hover{background:rgba(255,255,255,.14)}
+  .reel{box-shadow:0 14px 30px rgba(74,18,48,.35)}
+
+  .ventajas{background:var(--vino)}
+  .ventajas ul{border-bottom:0}
+  .ventajas li{color:#E7C9D6}
+  .ventajas li + li{border-left-color:rgba(255,255,255,.16)}
+  .ventajas b{color:#fff}
+
+  #tendencias{background:var(--lila);box-shadow:0 0 0 100vmax var(--lila)}
+  #tendencias .ep,#probador .ep,#como .ep{color:var(--vino)}
+  #tendencias .sec-cab p,#probador p{color:var(--tinta)}
+  .t-card{border:0}
+  .t-card .alias{color:#7A3C9E}
+  .t-card a{color:var(--fucsia)}
+
+  .probador-sec{background:var(--rosa)}
+  .frasco{box-shadow:0 12px 30px rgba(74,18,48,.18)}
+  .controles input[type=text],.opc button:not(.col){background:#fff}
+
+  #catalogo .ep{color:var(--fucsia)}
+  .filtros button[aria-pressed=true]{background:var(--fucsia);border-color:var(--fucsia)}
+  .prod .moq{background:var(--mango)}
+  .anadir[aria-pressed=true]{background:var(--fucsia);border-color:var(--fucsia)}
+  .iconos .n{background:var(--fucsia)}
+  .pedir-otro{background:var(--mango)}
+
+  .serie{background:var(--vino)}
+  .serie .ep{color:var(--mango)}
+  .serie .btn-chicle{background:var(--mango);color:var(--tinta)}
+
+  #como{background:var(--mango);box-shadow:0 0 0 100vmax var(--mango)}
+  #como .sec-cab p,.paso p{color:var(--tinta)}
+  .paso::before{color:var(--vino)}
+  .paso .t{background:#fff}
+
+  .china-sec{background:var(--esmeralda);color:#fff}
+  .china-sec h2{color:#fff}
+  .china-sec .ep{color:var(--mango)}
+  .china-txt > p{color:#D3E9E1}
+  .checks li::before{color:var(--mango)}
+  .china-sec .btn-tinta{background:var(--mango);color:var(--tinta)}
+
+  #tiempos .ep,#faq .ep{color:var(--fucsia)}
+  .faq summary::after{color:var(--fucsia)}
+
+  .cierre{background:var(--fucsia);color:#fff}
+  .cierre h2{color:#fff}
+  .cierre p{color:#FFE1EC}
+  .cierre .form{color:var(--tinta)}
+  .cierre .form small{color:var(--tinta-2)}
+  .cierre .form button[type=submit],.cierre .form .btn{background:var(--vino);color:#fff}
+
+  footer{background:var(--vino)}
+
+  /* ===== v3.7: press-on con foto en mano y fila de uñas ===== */
+  .prod .cod{position:absolute;right:10px;top:10px;letter-spacing:.04em;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.92);border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;color:var(--tinta-2)}
+  .prod .tips{background:#fff;border-bottom:1px solid var(--linea);padding:8px 10px}
+  .prod .tips img{display:block;width:100%;height:56px;object-fit:contain}
+  .prod .tips{display:block;width:100%;font:inherit;color:inherit;border:0;border-bottom:1px solid var(--linea);cursor:zoom-in;position:relative}
+  .prod .tips .lupa{display:block;text-align:right;margin-top:4px;font-size:12px;font-weight:700;color:var(--fucsia)}
+  .prod .tips:focus-visible{outline:2px solid var(--fucsia);outline-offset:-2px}
+  .visor{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#2A1520;color:#fff;z-index:90}
+  .visor::backdrop{background:transparent}
+  .visor .v-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px}
+  .visor .v-cab p{margin:0;font-size:14px;opacity:.85}
+  .visor .v-cerrar{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;background:#fff;color:#2A1520;padding:9px 16px;cursor:pointer;flex:none}
+  .visor .v-lienzo{height:calc(100% - 140px);display:flex;align-items:center;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .visor .v-lienzo img{display:block;margin:auto;max-width:100%;max-height:100%;background:#fff;border-radius:8px}
+  .visor.ancha .v-lienzo img{max-width:none;max-height:none;width:auto;flex:none;margin:auto 16px;border-radius:6px}
+  .visor .v-pista{text-align:center;margin:8px 0 0;font-size:14px;font-weight:600}
+  .visor .v-pista[hidden]{display:none}
+
+
+  /* ===== v3.8: tienda — precio, cantidad y carrito en cada producto ===== */
+  .compra{margin-top:auto;display:grid;gap:9px}
+  .precio-fila{display:flex;align-items:baseline;gap:6px}
+  .precio-fila b{font-size:22px;font-weight:800;color:var(--tinta)}
+  .precio-fila span{font-size:13px;color:var(--tinta-2)}
+  .cant{display:grid;grid-template-columns:38px 1fr 38px;border:1.5px solid var(--tinta);border-radius:999px;overflow:hidden;height:40px}
+  .cant button{border:0;background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--tinta)}
+  .cant button:hover{background:var(--leche)}
+  .cant input{border:0;text-align:center;font:700 16px var(--f);color:var(--tinta);width:100%;min-width:0;-moz-appearance:textfield}
+  .cant input::-webkit-outer-spin-button,.cant input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .subtotal{margin:0;font-size:13.5px;color:var(--tinta-2)}
+  .subtotal b{color:var(--tinta)}
+  .comprar{border:0;border-radius:999px;background:var(--fucsia);color:#fff;font:700 15px var(--f);padding:12px 10px;cursor:pointer}
+  .comprar:hover{background:#B9175A}
+  .comprar.en{background:var(--vino)}
+  .barra-carrito{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:39;display:flex;align-items:center;gap:16px;background:var(--tinta);color:#fff;padding:10px 10px 10px 22px;border-radius:999px;box-shadow:0 10px 28px rgba(42,21,32,.35);font-weight:600;font-size:15px;max-width:calc(100% - 120px)}
+  .barra-carrito[hidden]{display:none}
+  .barra-carrito .btn{padding:11px 18px;white-space:nowrap}
+  .form .lista table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .form .lista td{padding:3px 0}.form .lista td:last-child{text-align:right;font-weight:700}
+  .form .lista tr.tot td{border-top:1px solid var(--linea);padding-top:6px;font-size:15px}
+  @media (max-width:560px){.precio-fila b{font-size:19px}.cant{grid-template-columns:32px 1fr 32px}.barra-carrito{left:12px;right:84px;transform:none;max-width:none;font-size:13px;padding-left:14px;gap:8px}.barra-carrito .btn{padding:10px 12px;font-size:13px}}
+
+  /* ===== v3.9: categorías con conteo y panel de pedido (WhatsApp + Google Sheet) ===== */
+  .filtros-tit{margin:0 0 8px;font-weight:700;font-size:14px}
+  .filtros button .num{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;opacity:.65}
+  .velo{position:fixed;inset:0;background:rgba(42,21,32,.45);z-index:60}
+  .pedido{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:61;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(42,21,32,.25)}
+  .pedido[hidden],.velo[hidden]{display:none}
+  .pedido-cab{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--linea)}
+  .pedido-cab h2{font-size:30px}
+  .cerrar{border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:var(--tinta)}
+  .pedido-cuerpo{overflow-y:auto;padding:18px 22px 28px;display:grid;gap:14px;align-content:start}
+  .aviso-pago{margin:0;background:var(--mango);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45}
+  .items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .item{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--linea);padding-bottom:10px}
+  .item img{width:58px;height:58px;border-radius:10px;object-fit:cover}
+  .item b{display:block;font-size:14.5px;line-height:1.2}
+  .item small{color:var(--tinta-2);font-size:12.5px}
+  .item .cant{height:32px;grid-template-columns:28px 52px 28px;margin-top:6px;width:max-content}
+  .item .cant input{font-size:14px}
+  .item .der{text-align:right;font-weight:800;font-size:15px}
+  .item .quitar{display:block;margin-top:6px;border:0;background:none;color:var(--fucsia);font-size:12.5px;font-weight:700;cursor:pointer;padding:0}
+  .vacio{margin:0;color:var(--tinta-2);font-size:15px}
+  .tot-fila{display:flex;justify-content:space-between;align-items:baseline;font-size:16px}
+  .tot-fila b{font-size:24px}
+  .nota-tot{margin:-10px 0 0;font-size:12.5px;color:var(--tinta-2)}
+  .pedido-form{display:grid;gap:10px;border-top:1px solid var(--linea);padding-top:14px}
+  .pedido-form label{font-size:13.5px;font-weight:700}
+  .pedido-form input,.pedido-form select{width:100%;padding:11px 14px;border:1px solid var(--linea);border-radius:12px;background:var(--leche);margin-top:4px;font:inherit;font-weight:400}
+  .pedido-form .fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-wa{display:flex;justify-content:center;align-items:center;gap:10px;border:0;border-radius:999px;background:#25D366;color:#073b1c;font:800 16px var(--f);padding:15px 14px;cursor:pointer;margin-top:4px}
+  .btn-wa svg{width:21px;height:21px}
+  .btn-wa:disabled{opacity:.5;cursor:not-allowed}
+  .pedido-form small{color:var(--tinta-2);text-align:center}
+  .pedido-form[hidden],.listo[hidden],.vacio[hidden]{display:none}
+  .listo{background:var(--leche);border-radius:16px;padding:18px}
+  .listo p{margin:0 0 10px}
+  .listo-tit{font:400 24px/1.15 var(--serif)}
+  .listo a{color:var(--fucsia);font-weight:700}
+  .listo a.btn-wa{color:#fff;text-decoration:none;margin:14px 0 6px}
+  .listo{min-width:0;max-width:100%}
+  .seguir{display:inline-flex;align-items:center;gap:4px;font:inherit;font-weight:700;font-size:14.5px;border:1.5px solid var(--linea);background:#fff;color:var(--tinta);border-radius:999px;padding:8px 16px 8px 10px;margin:4px 0 14px;cursor:pointer}
+  .seguir svg,.arriba svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .arriba{position:fixed;right:24px;bottom:86px;z-index:38;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--tinta);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .arriba[hidden]{display:none}
+  .seguir:focus-visible,.arriba:focus-visible{outline:3px solid var(--fucsia);outline-offset:2px}
+  .prod.visto{outline:3px solid var(--fucsia);outline-offset:3px;transition:outline-color 1.2s .8s}
+  .prod.visto.fuera{outline-color:transparent}
+  .tabla-ped{max-width:100%;overflow-x:auto;background:#fff;border-radius:12px;margin:12px 0 4px}
+  .tabla-ped table{width:100%;border-collapse:collapse;font-size:13.5px}
+  @media(max-width:520px){.tabla-ped table{font-size:12.5px}.tabla-ped th,.tabla-ped td{padding:7px 6px}}
+  .tabla-ped th,.tabla-ped td{padding:8px 10px;text-align:left;border-bottom:1px solid #eee;vertical-align:top}
+  .tabla-ped th{font-weight:700;background:#fbe9f0}
+  .tabla-ped td.n,.tabla-ped th.n{text-align:right;white-space:nowrap}
+  .tabla-ped tfoot td{font-weight:800;border-bottom:0}
+  .tabla-ped .cod-t{font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap}
+  .tabla-ped .meta{padding:10px;font-size:13px;line-height:1.5;border-top:1px solid #eee}
+  .peq-l{font-size:13px;opacity:.75}
+  .acciones-t{font-size:14px}
+  /* ===== v3.13: categorías en dos grupos, títulos por categoría, búsqueda ===== */
+  .filtros{display:grid;gap:10px}
+  .fila-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .fila-tit{font-weight:700;font-size:13.5px;min-width:10.5em;opacity:.75}
+  .cat-tit{grid-column:1/-1;margin:22px 0 -4px;font-size:22px;line-height:1.15}
+  .cat-tit:first-child{margin-top:0}
+  .sin-res{grid-column:1/-1;padding:30px 0;font-weight:600}
+  @media (max-width:640px){.fila-tit{min-width:0;width:100%}.cat-tit{font-size:19px}}
+  .prod h3 a{color:inherit;text-decoration:none}.prod h3 a:hover{text-decoration:underline}.ir-prod{display:block}
+  .idioma{display:inline-flex;align-self:center;border:1.5px solid currentColor;border-radius:999px;overflow:hidden;font-weight:700;font-size:13px;line-height:1;flex:none}.idioma a{padding:6px 9px;text-decoration:none;color:inherit;display:block}.idioma a[aria-current]{background:#2A1520;color:#fff}.idioma a:focus-visible{outline:2px solid #D81E6C;outline-offset:-2px}
+  .iconos .idioma a{display:block}
+  /* v3.21: selector de cantidad legible (también en modo oscuro del teléfono) */
+  :root{color-scheme:light}
+  .cant{background:#fff;border:1.5px solid #2A1520!important;border-radius:999px;overflow:hidden}.cant button{background:#FFE3EF!important;color:#2A1520!important;font-weight:700;transition:background .15s}.cant button:hover{background:#FFC9DE!important}.cant button:active{background:#D81E6C!important;color:#fff!important}.cant input{background:#fff!important;color:#2A1520!important;-webkit-text-fill-color:#2A1520;opacity:1;font-weight:700}.cant input:focus{outline:none;background:#FFF7F9!important}.cant:focus-within{box-shadow:0 0 0 3px rgba(216,30,108,.25)}
+</style>
+</head>
+<body>
+
+<div class="aviso">
+  <div class="wrap">
+    <div>✨ Orders <b>from 50 pieces</b> · We ship to Mexico, Colombia, Peru, Chile, Argentina, Brazil and Spain</div>
+    <div class="lado"><a href="#como">How it works</a><a href="#faq">Questions</a><a href="#cotizar">WhatsApp</a></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap cab">
+    <a class="marca" href="#"><img src="img/logo/alginra-cabecera.svg" alt="Alginra Pro Beauty" width="140" height="68"></a>
+    <form class="buscar" role="search" onsubmit="event.preventDefault()">
+      <label class="sr" for="q">Search the catalog</label>
+      <input id="q" type="search" placeholder="Search: cat eye, glue… or an SU… code">
+      <button type="submit">Search</button>
+    </form>
+    <nav class="iconos" aria-label="Your account">
+      <div class="idioma" role="group" aria-label="Idioma / Language"><a data-l="es" data-x href="marca-v322.html" lang="es">ES</a><a data-l="en" href="marca-v322-en.html" lang="en" aria-current="true">EN</a></div>
+      <a href="#pedido" data-abrir><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg><span>Cart</span><i class="n" id="contador">0</i></a>
+      <a href="#cotizar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Log in</span></a>
+    </nav>
+  </div>
+  <nav class="menu" aria-label="Sections">
+    <ul class="wrap">
+      <li><a class="dest" href="#tendencias">Trends</a></li>
+      <li><a href="#probador">Build your brand</a></li>
+      <li><a href="#catalogo" data-ir="unas">Press-on nails</a></li>
+      
+      
+      
+      <li><a href="#catalogo" data-ir="acc">Accessories and packaging</a></li>
+      <li><a href="#serie">For creators</a></li>
+      <li><a href="nosotros-en.html">About us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="portada">
+    <div class="wrap">
+      <div>
+        <span class="ep">Sourcing in China, support in Spanish</span>
+        <h1>What you film this week, <em>with your brand.</em></h1>
+        <p>Magnetic, aurora chrome, baby white: we make it with your logo from 50 pieces, check it, and deliver it to your door. You film and sell.</p>
+        <div class="acciones">
+          <a class="btn btn-chicle" href="#cotizar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Get a quote on WhatsApp</a>
+          <a class="btn btn-borde" href="#tendencias">See trends</a>
+        </div>
+      </div>
+      <div class="reels">
+        <figure class="reel"><img src="img/v35/ojogato.jpg" alt="Square nails with champagne magnetic and gold chrome French tips on a white towel"><span class="vistas">Ep. 1</span><figcaption><small>7 days, 7 magnetics</small>Gold magnetic ✨</figcaption></figure>
+        <figure class="reel"><img src="img/v35/aurora.jpg" alt="Coffin nails with blue aurora chrome powder and a pink shimmer"><span class="vistas">Ep. 2</span><figcaption><small>New powder</small>Aurora chrome</figcaption></figure>
+        <figure class="reel"><img src="img/v35/lechoso.jpg" alt="Short almond nails in milky white builder gel on granite"><span class="vistas">Ep. 3</span><figcaption><small>No stains</small>Baby white 🤍</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="ventajas">
+    <ul class="wrap">
+      <li><b>From 50 pieces</b>You don't need a warehouse to start</li>
+      <li><b>With your logo</b>On the bottle, the box and the card</li>
+      <li><b>Sample before production</b>We send it to you or you see it on video</li>
+      <li><b>Door to door</b>We take care of shipping</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="catalogo">
+    <div class="wrap">
+      <div class="sec-cab">
+        <div><h2>The catalog</h2><p>Products we pick and test one by one. Each one shows how it looks on the nail. Add what you like and we'll send you the quote on WhatsApp.</p></div>
+      </div>
+            <div class="filtros" id="filtros" role="group" aria-label="Filter by category">
+        <div class="fila-f"><span class="fila-tit">View</span><button type="button" aria-pressed="true" data-c="todo">All</button></div>
+        <div class="fila-f"><span class="fila-tit">Press-on nails</span><button type="button" aria-pressed="false" data-c="unas">All</button><button type="button" aria-pressed="false" data-c="navidad">Christmas</button><button type="button" aria-pressed="false" data-c="basicas">Basics and everyday</button><button type="button" aria-pressed="false" data-c="gato">Cat eye</button><button type="button" aria-pressed="false" data-c="mano">Handmade</button><button type="button" aria-pressed="false" data-c="pies">For feet</button></div>
+        <div class="fila-f"><span class="fila-tit">Accessories and packaging</span><button type="button" aria-pressed="false" data-c="acc">All</button><button type="button" aria-pressed="false" data-c="pegamento">Glue and adhesives</button><button type="button" aria-pressed="false" data-c="herramientas">Tools and kits</button><button type="button" aria-pressed="false" data-c="gel">Gel and top coat</button><button type="button" aria-pressed="false" data-c="cajas">Boxes and bottles</button><button type="button" aria-pressed="false" data-c="exhibir">Display</button></div>
+      </div>
+      <div class="grid-prod">
+        <h3 class="cat-tit" data-g="navidad">Christmas</h3>
+        <article class="prod" data-nom="Copos de nieve vino" data-asin="SUTGYJ9MB3" data-id="N01" data-c="navidad unas"><div class="img"><a href="p/n01-en.html" class="ir-prod"><img src="img/productos/n01-mano.jpg" alt="Long coffin nails in matte wine with white snowflakes and a silver glitter tip" loading="lazy"></a><span class="moq">Min. 50 boxes</span></div><button type="button" class="tips" aria-label="View larger: The 24 nails that come in the box"><img src="img/productos/n01-tips.jpg" alt="The 24 nails that come in the box" loading="lazy"><span class="lupa" aria-hidden="true">See all ⤢</span></button><div class="prod-cuerpo"><h3><a href="p/n01-en.html">Wine snowflakes</a></h3><p class="det">Long coffin press-on · matte · 24 pieces, 12 sizes</p><div class="chips"><span>Christmas</span></div><div class="compra" data-codigo="SUTGYJ9MB3" data-precio="2.40" data-min="50" data-step="10"><div class="precio-fila"><b>US$2.40</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$120.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Navidad divertida" data-asin="SU4RDCXAPZ" data-id="N02" data-c="navidad unas"><div class="img"><a href="p/n02-en.html" class="ir-prod"><img src="img/productos/n02-mano.jpg" alt="Almond nails with a 3D Christmas tree, Santa, snowflakes, reindeer and glossy red" loading="lazy"></a><span class="moq">Min. 50 boxes</span></div><button type="button" class="tips" aria-label="View larger: The 24 nails that come in the box"><img src="img/productos/n02-tips.jpg" alt="The 24 nails that come in the box" loading="lazy"><span class="lupa" aria-hidden="true">See all ⤢</span></button><div class="prod-cuerpo"><h3><a href="p/n02-en.html">Fun Christmas</a></h3><p class="det">Almond press-on · 3D tree and pearls · 24 pieces</p><div class="chips"><span>Christmas</span></div><div class="compra" data-codigo="SU4RDCXAPZ" data-precio="2.80" data-min="50" data-step="10"><div class="precio-fila"><b>US$2.80</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$140.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Navidad dark" data-asin="SU8M7SDYPD" data-id="N03" data-c="navidad unas"><div class="img"><a href="p/n03-en.html" class="ir-prod"><img src="img/productos/n03-mano.jpg" alt="Long stiletto nails in black with red stripes, nude with black chains, and red with a star" loading="lazy"></a><span class="moq">Min. 50 boxes</span></div><button type="button" class="tips" aria-label="View larger: The 24 nails that come in the box"><img src="img/productos/n03-tips.jpg" alt="The 24 nails that come in the box" loading="lazy"><span class="lupa" aria-hidden="true">See all ⤢</span></button><div class="prod-cuerpo"><h3><a href="p/n03-en.html">Dark Christmas</a></h3><p class="det">Long stiletto press-on · shine · 24 pieces</p><div class="chips"><span>Christmas</span></div><div class="compra" data-codigo="SU8M7SDYPD" data-precio="2.60" data-min="50" data-step="10"><div class="precio-fila"><b>US$2.60</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$130.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <h3 class="cat-tit" data-g="basicas">Basics and everyday</h3>
+        <article class="prod" data-nom="Francesa corta con brillo" data-asin="SUD8KHMX24" data-id="F01" data-c="basicas unas"><div class="img"><a href="p/f01-en.html" class="ir-prod"><img src="img/productos/f01-mano.jpg" alt="Short square nails with white French tips, silver dots and a crystal" loading="lazy"></a><span class="moq">Min. 50 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/f01-en.html">Short French with shine</a></h3><p class="det">Short square press-on · all year · 24 pieces</p><div class="chips"><span>Basic</span></div><div class="compra" data-codigo="SUD8KHMX24" data-precio="2.10" data-min="50" data-step="10"><div class="precio-fila"><b>US$2.10</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$105.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Tonos café" data-asin="SUMKXNRCTQ" data-id="U01" data-c="basicas unas"><div class="img"><a href="p/u01-en.html" class="ir-prod"><img src="img/productos/u01-mano.jpg" alt="Short nails in coffee, caramel and tortoiseshell tones" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u01-en.html">Coffee tones</a></h3><p class="det">Short press-on · 40 designs to mix · 24 pieces</p><div class="chips"><span>Fall</span></div><div class="compra" data-codigo="SUMKXNRCTQ" data-precio="1.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$24.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Degradado verano" data-asin="SU43JME5GH" data-id="U02" data-c="basicas unas"><div class="img"><a href="p/u02-en.html" class="ir-prod"><img src="img/productos/u02-mano.jpg" alt="Short nails with a pastel blue, pink and lilac gradient with gold stars" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u02-en.html">Summer gradient</a></h3><p class="det">Short press-on · pastel with stars · 24 pieces</p><div class="chips"><span>Summer</span></div><div class="compra" data-codigo="SU43JME5GH" data-precio="1.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$24.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Rubor rosa" data-asin="SU2DFQ7HC6" data-id="U03" data-c="basicas unas"><div class="img"><a href="p/u03-en.html" class="ir-prod"><img src="img/productos/u03-mano.jpg" alt="Short square nails with a pink to peach gradient" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u03-en.html">Pink blush</a></h3><p class="det">Short square press-on · jelly gradient · 24 pieces</p><div class="chips"><span>All year</span></div><div class="compra" data-codigo="SU2DFQ7HC6" data-precio="1.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$24.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Estrellas doradas" data-asin="SUFHVJ3YGP" data-id="U04" data-c="basicas unas"><div class="img"><a href="p/u04-en.html" class="ir-prod"><img src="img/productos/u04-mano.jpg" alt="Pinkish nude square nails with gold stars" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u04-en.html">Gold stars</a></h3><p class="det">Square press-on · nude with stars · 24 pieces</p><div class="chips"><span>All year</span></div><div class="compra" data-codigo="SUFHVJ3YGP" data-precio="1.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$24.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Rosa oscura" data-asin="SUD4PWGXFW" data-id="U05" data-c="basicas unas"><div class="img"><a href="p/u05-en.html" class="ir-prod"><img src="img/productos/u05-mano.jpg" alt="Nails with a smoky black gradient and a drawn rose" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u05-en.html">Dark rose</a></h3><p class="det">Square press-on · black gradient with rose · 24 pieces</p><div class="chips"><span>Dark</span></div><div class="compra" data-codigo="SUD4PWGXFW" data-precio="1.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$24.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Jade marmolado" data-asin="SUXMU6CPTF" data-id="U06" data-c="basicas unas"><div class="img"><a href="p/u06-en.html" class="ir-prod"><img src="img/productos/u06-mano.jpg" alt="Short marbled jade green nails with a chrome detail" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u06-en.html">Marbled jade</a></h3><p class="det">Short press-on · jade green with chrome · 24 pieces</p><div class="chips"><span>Trending</span></div><div class="compra" data-codigo="SUXMU6CPTF" data-precio="1.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$24.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Caramelo" data-asin="SUGDQ6W2WX" data-id="U15" data-c="basicas unas"><div class="img"><a href="p/u15-en.html" class="ir-prod"><img src="img/productos/u15-mano.jpg" alt="Caramel press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u15-en.html">Caramel</a></h3><p class="det">Press-on · 24 pieces + glue</p><div class="chips"><span>Low price</span></div><div class="compra" data-codigo="SUGDQ6W2WX" data-precio="1.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$24.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Lavanda" data-asin="SU4R8ZUP3T" data-id="U16" data-c="basicas unas"><div class="img"><a href="p/u16-en.html" class="ir-prod"><img src="img/productos/u16-mano.jpg" alt="Lavender press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u16-en.html">Lavender</a></h3><p class="det">Press-on · 24 pieces + glue</p><div class="chips"><span>Low price</span></div><div class="compra" data-codigo="SU4R8ZUP3T" data-precio="1.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$24.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Cereza con hoja de oro" data-asin="SU356GAC6A" data-id="U23" data-c="basicas unas"><div class="img"><a href="p/u23-en.html" class="ir-prod"><img src="img/productos/u23-mano.jpg" alt="Cherry with gold leaf press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u23-en.html">Cherry with gold leaf</a></h3><p class="det">Press-on · 24 pieces + glue</p><div class="chips"><span>Low price</span></div><div class="compra" data-codigo="SU356GAC6A" data-precio="1.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$24.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Galaxia" data-asin="SU78ETFE65" data-id="U24" data-c="basicas unas"><div class="img"><a href="p/u24-en.html" class="ir-prod"><img src="img/productos/u24-mano.jpg" alt="Galaxy press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u24-en.html">Galaxy</a></h3><p class="det">Press-on · 24 pieces + glue</p><div class="chips"><span>Low price</span></div><div class="compra" data-codigo="SU78ETFE65" data-precio="1.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$24.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Matcha" data-asin="SUMQXEPN8R" data-id="U25" data-c="basicas unas"><div class="img"><a href="p/u25-en.html" class="ir-prod"><img src="img/productos/u25-mano.jpg" alt="Matcha press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u25-en.html">Matcha</a></h3><p class="det">Press-on · 24 pieces + glue</p><div class="chips"><span>Low price</span></div><div class="compra" data-codigo="SUMQXEPN8R" data-precio="1.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$24.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Francesa azul hielo" data-asin="SUED422QAJ" data-id="U28" data-c="basicas unas"><div class="img"><a href="p/u28-en.html" class="ir-prod"><img src="img/productos/u28-mano.jpg" alt="Ice blue French press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u28-en.html">Ice blue French</a></h3><p class="det">Press-on · 24 pieces + glue</p><div class="chips"><span>Low price</span></div><div class="compra" data-codigo="SUED422QAJ" data-precio="1.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$24.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Caja sorpresa" data-asin="SU4F7BQ3ZP" data-id="U11" data-c="basicas unas"><div class="img"><a href="p/u11-en.html" class="ir-prod"><img src="img/productos/u11-mano.jpg" alt="Surprise box press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u11-en.html">Surprise box</a></h3><p class="det">Random designs · 24 or 30 pieces</p><div class="chips"><span>Surprise</span></div><div class="compra" data-codigo="SU4F7BQ3ZP" data-precio="2.30" data-min="20" data-step="10"><div class="precio-fila"><b>US$2.30</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$46.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <h3 class="cat-tit" data-g="gato">Cat eye</h3>
+        <article class="prod" data-nom="Ojo de gato negro" data-asin="SU32YVQS3N" data-id="U10" data-c="gato unas"><div class="img"><a href="p/u10-en.html" class="ir-prod"><img src="img/productos/u10-mano.jpg" alt="Short oval nails in black cat eye with silver shimmer" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u10-en.html">Black cat eye</a></h3><p class="det">Short press-on · magnetic gel · 24 pieces</p><div class="chips"><span>Cat eye</span></div><div class="compra" data-codigo="SU32YVQS3N" data-precio="1.70" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.70</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$34.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Ojo de gato morado místico" data-asin="SUVXN2DRZH" data-id="U12" data-c="gato unas"><div class="img"><a href="p/u12-en.html" class="ir-prod"><img src="img/productos/u12-mano.jpg" alt="Mystic purple cat eye press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u12-en.html">Mystic purple cat eye</a></h3><p class="det">Press-on · cat eye · 24 pieces</p><div class="chips"><span>Cat eye</span></div><div class="compra" data-codigo="SUVXN2DRZH" data-precio="1.80" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.80</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$36.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Ojo de gato durazno" data-asin="SUX2D5ZWEY" data-id="U14" data-c="gato unas"><div class="img"><a href="p/u14-en.html" class="ir-prod"><img src="img/productos/u14-mano.jpg" alt="Peach cat eye press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u14-en.html">Peach cat eye</a></h3><p class="det">Press-on · cat eye · 24 pieces</p><div class="chips"><span>Cat eye</span></div><div class="compra" data-codigo="SUX2D5ZWEY" data-precio="1.70" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.70</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$34.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Ojo de gato rosa sakura" data-asin="SU4J7UEKPD" data-id="U17" data-c="gato unas"><div class="img"><a href="p/u17-en.html" class="ir-prod"><img src="img/productos/u17-mano.jpg" alt="Sakura pink cat eye press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u17-en.html">Sakura pink cat eye</a></h3><p class="det">Press-on · cat eye · 24 pieces</p><div class="chips"><span>Cat eye</span></div><div class="compra" data-codigo="SU4J7UEKPD" data-precio="1.80" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.80</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$36.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Ojo de gato azul salino" data-asin="SU7DXGF48S" data-id="U18" data-c="gato unas"><div class="img"><a href="p/u18-en.html" class="ir-prod"><img src="img/productos/u18-mano.jpg" alt="Salty blue cat eye press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u18-en.html">Salty blue cat eye</a></h3><p class="det">Press-on · cat eye · 24 pieces</p><div class="chips"><span>Cat eye</span></div><div class="compra" data-codigo="SU7DXGF48S" data-precio="1.80" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.80</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$36.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Ojo de gato violeta intenso" data-asin="SUQS5ZF44R" data-id="U19" data-c="gato unas"><div class="img"><a href="p/u19-en.html" class="ir-prod"><img src="img/productos/u19-mano.jpg" alt="Deep violet cat eye press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u19-en.html">Deep violet cat eye</a></h3><p class="det">Press-on · cat eye · 24 pieces</p><div class="chips"><span>Cat eye</span></div><div class="compra" data-codigo="SUQS5ZF44R" data-precio="1.80" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.80</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$36.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Ojo de gato rosa gelatina" data-asin="SU9P9RQ6D9" data-id="U20" data-c="gato unas"><div class="img"><a href="p/u20-en.html" class="ir-prod"><img src="img/productos/u20-mano.jpg" alt="Jelly pink cat eye press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u20-en.html">Jelly pink cat eye</a></h3><p class="det">Press-on · cat eye · 24 pieces</p><div class="chips"><span>Cat eye</span></div><div class="compra" data-codigo="SU9P9RQ6D9" data-precio="1.80" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.80</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$36.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Ojo de gato vino" data-asin="SU9FJFA7V6" data-id="U22" data-c="gato unas"><div class="img"><a href="p/u22-en.html" class="ir-prod"><img src="img/productos/u22-mano.jpg" alt="Wine cat eye press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u22-en.html">Wine cat eye</a></h3><p class="det">Press-on · cat eye · 24 pieces</p><div class="chips"><span>Cat eye</span></div><div class="compra" data-codigo="SU9FJFA7V6" data-precio="2.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$2.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$44.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <h3 class="cat-tit" data-g="mano">Handmade</h3>
+        <article class="prod" data-nom="Nude con cristales" data-asin="SUP6J4PD9N" data-id="U08" data-c="mano unas"><div class="img"><a href="p/u08-en.html" class="ir-prod"><img src="img/productos/u08-mano.jpg" alt="Long mauve nude nails with crystals" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u08-en.html">Nude with crystals</a></h3><p class="det">Long semi-handmade press-on · 24 pieces</p><div class="chips"><span>Handmade</span></div><div class="compra" data-codigo="SUP6J4PD9N" data-precio="2.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$2.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$44.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Moños vino" data-asin="SU72BSVPJR" data-id="U09" data-c="mano unas"><div class="img"><a href="p/u09-en.html" class="ir-prod"><img src="img/productos/u09-mano.jpg" alt="Long clear pink nails with a wine-colored 3D bow and pearls" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u09-en.html">Wine bows</a></h3><p class="det">Long semi-handmade press-on · 3D bow and pearls · 24 pieces</p><div class="chips"><span>Brides and quinceañeras</span></div><div class="compra" data-codigo="SU72BSVPJR" data-precio="2.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$2.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$44.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Brillo grosella negra" data-asin="SUB6T9T77Y" data-id="U13" data-c="mano unas"><div class="img"><a href="p/u13-en.html" class="ir-prod"><img src="img/productos/u13-mano.jpg" alt="Blackcurrant shine press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u13-en.html">Blackcurrant shine</a></h3><p class="det">Handmade press-on · 24 pieces</p><div class="chips"><span>Handmade</span></div><div class="compra" data-codigo="SUB6T9T77Y" data-precio="2.10" data-min="20" data-step="10"><div class="precio-fila"><b>US$2.10</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$42.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Cielo estrellado" data-asin="SUQMCYBVQ2" data-id="U26" data-c="mano unas"><div class="img"><a href="p/u26-en.html" class="ir-prod"><img src="img/productos/u26-mano.jpg" alt="Starry sky press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u26-en.html">Starry sky</a></h3><p class="det">Semi-handmade press-on · 24 pieces</p><div class="chips"><span>Handmade</span></div><div class="compra" data-codigo="SUQMCYBVQ2" data-precio="2.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$2.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$44.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Mariposa océano" data-asin="SUUUMHSPMR" data-id="U27" data-c="mano unas"><div class="img"><a href="p/u27-en.html" class="ir-prod"><img src="img/productos/u27-mano.jpg" alt="Ocean butterfly press-on nails" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u27-en.html">Ocean butterfly</a></h3><p class="det">Semi-handmade press-on · 24 pieces</p><div class="chips"><span>Handmade</span></div><div class="compra" data-codigo="SUUUMHSPMR" data-precio="2.20" data-min="20" data-step="10"><div class="precio-fila"><b>US$2.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$44.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <h3 class="cat-tit" data-g="pies">For feet</h3>
+        <article class="prod" data-nom="Francesa para pies" data-asin="SUJB4AWVXA" data-id="U07" data-c="pies unas"><div class="img"><a href="p/u07-en.html" class="ir-prod"><img src="img/productos/u07-mano.jpg" alt="Clear pink toenails with a silver shimmer French tip" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u07-en.html">French for feet</a></h3><p class="det">Press-on for feet · silver shimmer · 24 pieces</p><div class="chips"><span>Feet</span></div><div class="compra" data-codigo="SUJB4AWVXA" data-precio="2.00" data-min="20" data-step="10"><div class="precio-fila"><b>US$2.00</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$40.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Fresa cristal (pies)" data-asin="SU8PT4NRBT" data-id="U21" data-c="pies unas"><div class="img"><a href="p/u21-en.html" class="ir-prod"><img src="img/productos/u21-mano.jpg" alt="Crystal strawberry press-on nails (feet)" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u21-en.html">Crystal strawberry (feet)</a></h3><p class="det">Press-on for feet · 24 pieces</p><div class="chips"><span>Feet</span></div><div class="compra" data-codigo="SU8PT4NRBT" data-precio="2.00" data-min="20" data-step="10"><div class="precio-fila"><b>US$2.00</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$40.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Verde moteado (pies)" data-asin="SUMTY5F8ZR" data-id="U29" data-c="pies unas"><div class="img"><a href="p/u29-en.html" class="ir-prod"><img src="img/productos/u29-mano.jpg" alt="Speckled green press-on nails (feet)" loading="lazy"></a><span class="moq">Min. 20 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/u29-en.html">Speckled green (feet)</a></h3><p class="det">Press-on for feet · 24 pieces</p><div class="chips"><span>Feet</span></div><div class="compra" data-codigo="SUMTY5F8ZR" data-precio="1.30" data-min="20" data-step="10"><div class="precio-fila"><b>US$1.30</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="20" min="20" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$26.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <h3 class="cat-tit" data-g="pegamento">Glue and adhesives</h3>
+        <article class="prod" data-nom="Pegamento para tips 7 g" data-asin="SUP42HY23M" data-id="A02" data-c="pegamento acc"><div class="img"><a href="p/a02-en.html" class="ir-prod"><img src="img/productos/a02-mano.jpg" alt="Nail glue bottle with brush" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a02-en.html">Tip glue 7 g</a></h3><p class="det">7 g · with brush</p><div class="chips"></div><div class="compra" data-codigo="SUP42HY23M" data-precio="1.20" data-min="50" data-step="10"><div class="precio-fila"><b>US$1.20</b><span>per bottle</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$60.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Gel adhesivo sólido 30 ml" data-asin="SUWHBMEZYH" data-id="A11" data-c="pegamento acc"><div class="img"><a href="p/a11-en.html" class="ir-prod"><img src="img/productos/a11-mano.jpg" alt="Tube of solid adhesive gel" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a11-en.html">Solid adhesive gel 30 ml</a></h3><p class="det">30 ml tube</p><div class="chips"></div><div class="compra" data-codigo="SUWHBMEZYH" data-precio="4.50" data-min="50" data-step="10"><div class="precio-fila"><b>US$4.50</b><span>per tube</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$225.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Gel adhesivo sólido mejorado" data-asin="SUWCZ2CQHY" data-id="A23" data-c="pegamento acc"><div class="img"><a href="p/a23-en.html" class="ir-prod"><img src="img/productos/a23-mano.jpg" alt="Tube of solid adhesive gel" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a23-en.html">Improved solid adhesive gel</a></h3><p class="det">Stronger hold · 30 ml</p><div class="chips"></div><div class="compra" data-codigo="SUWCZ2CQHY" data-precio="3.10" data-min="50" data-step="10"><div class="precio-fila"><b>US$3.10</b><span>per tube</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$155.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Pegamento sólido de salón" data-asin="SU47SCEK87" data-id="A29" data-c="pegamento acc"><div class="img"><a href="p/a29-en.html" class="ir-prod"><img src="img/productos/a29-mano.jpg" alt="Jar of solid glue" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a29-en.html">Salon solid glue</a></h3><p class="det">In a jar · applied with a brush</p><div class="chips"></div><div class="compra" data-codigo="SU47SCEK87" data-precio="0.75" data-min="50" data-step="10"><div class="precio-fila"><b>US$0.75</b><span>per jar</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$37.50</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Pegamento sin lámpara + removedor" data-asin="SUN938RJPG" data-id="A14" data-c="pegamento acc"><div class="img"><a href="p/a14-en.html" class="ir-prod"><img src="img/productos/a14-mano.jpg" alt="Pink bottle of no-lamp glue" loading="lazy"></a><span class="moq">Min. 10</span></div><div class="prod-cuerpo"><h3><a href="p/a14-en.html">No-lamp glue + remover</a></h3><p class="det">Original brand · no lamp</p><div class="chips"><span>Original brand</span></div><div class="compra" data-codigo="SUN938RJPG" data-precio="17.80" data-min="10" data-step="10"><div class="precio-fila"><b>US$17.80</b><span>per kit</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="10" min="10" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$178.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Adhesivos gel 24 piezas" data-asin="SUECS9U2VE" data-id="A05" data-c="pegamento acc"><div class="img"><a href="p/a05-en.html" class="ir-prod"><img src="img/productos/a05-mano.jpg" alt="Sheets of colored gel stickers" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a05-en.html">Gel stickers 24 pieces</a></h3><p class="det">Per sheet · sizes S and M</p><div class="chips"><span>Assorted colors</span></div><div class="compra" data-codigo="SUECS9U2VE" data-precio="0.45" data-min="50" data-step="10"><div class="precio-fila"><b>US$0.45</b><span>per sheet</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$22.50</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Adhesivos gel extra fuertes" data-asin="SUCPUVDECE" data-id="A13" data-c="pegamento acc"><div class="img"><a href="p/a13-en.html" class="ir-prod"><img src="img/productos/a13-mano.jpg" alt="Sheets of skin-tone gel stickers" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a13-en.html">Extra strong gel stickers</a></h3><p class="det">24 or 30 pieces per sheet</p><div class="chips"></div><div class="compra" data-codigo="SUCPUVDECE" data-precio="0.25" data-min="50" data-step="10"><div class="precio-fila"><b>US$0.25</b><span>per sheet</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$12.50</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Tiras adhesivas doble cara" data-asin="SUUZSURS3Z" data-id="A09" data-c="pegamento acc"><div class="img"><a href="p/a09-en.html" class="ir-prod"><img src="img/productos/a09-mano.jpg" alt="Sheets of double-sided adhesive strips" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a09-en.html">Double-sided adhesive strips</a></h3><p class="det">30 strips per sheet</p><div class="chips"></div><div class="compra" data-codigo="SUUZSURS3Z" data-precio="0.55" data-min="50" data-step="10"><div class="precio-fila"><b>US$0.55</b><span>per sheet</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$27.50</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Cinta doble cara en rollo" data-asin="SUPNSFMZYK" data-id="A16" data-c="pegamento acc"><div class="img"><a href="p/a16-en.html" class="ir-prod"><img src="img/productos/a16-mano.jpg" alt="Rolls of red double-sided tape" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a16-en.html">Double-sided tape roll</a></h3><p class="det">3 m or 10 m · red</p><div class="chips"></div><div class="compra" data-codigo="SUPNSFMZYK" data-precio="2.50" data-min="50" data-step="10"><div class="precio-fila"><b>US$2.50</b><span>per roll</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$125.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <h3 class="cat-tit" data-g="herramientas">Tools and kits</h3>
+        <article class="prod" data-nom="Kit de herramientas para press-on" data-asin="SUCFRY4NHW" data-id="A01" data-c="herramientas acc"><div class="img"><a href="p/a01-en.html" class="ir-prod"><img src="img/productos/a01-mano.jpg" alt="Kit with gel stickers, pink file, orange stick and an alcohol wipe" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a01-en.html">Press-on tool kit</a></h3><p class="det">Wipe, gel stickers, file, stick and glue</p><div class="chips"></div><div class="compra" data-codigo="SUCFRY4NHW" data-precio="0.30" data-min="50" data-step="10"><div class="precio-fila"><b>US$0.30</b><span>per kit</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$15.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Kit de accesorios en bolsa rosa" data-asin="SUFS5B9CV3" data-id="A19" data-c="herramientas acc"><div class="img"><a href="p/a19-en.html" class="ir-prod"><img src="img/productos/a19-mano.jpg" alt="Little pink bags with a file and a stick" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a19-en.html">Accessory kit in a pink bag</a></h3><p class="det">Stick, file and stickers · 4 or 5 pieces</p><div class="chips"></div><div class="compra" data-codigo="SUFS5B9CV3" data-precio="0.50" data-min="50" data-step="10"><div class="precio-fila"><b>US$0.50</b><span>per kit</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$25.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Mini kit para press-on" data-asin="SU9B79YDV7" data-id="A28" data-c="herramientas acc"><div class="img"><a href="p/a28-en.html" class="ir-prod"><img src="img/productos/a28-mano.jpg" alt="Mini kits with a pink file and a wipe" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a28-en.html">Press-on mini kit</a></h3><p class="det">Wipe, file, stick and stickers</p><div class="chips"></div><div class="compra" data-codigo="SU9B79YDV7" data-precio="0.25" data-min="50" data-step="10"><div class="precio-fila"><b>US$0.25</b><span>per kit</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$12.50</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Removedor 15 ml y mini kit" data-asin="SUZJMG6YG4" data-id="A06" data-c="herramientas acc"><div class="img"><a href="p/a06-en.html" class="ir-prod"><img src="img/productos/a06-mano.jpg" alt="Remover bottle with a fine tip" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a06-en.html">Remover 15 ml and mini kit</a></h3><p class="det">15 ml · fine-tip bottle</p><div class="chips"></div><div class="compra" data-codigo="SUZJMG6YG4" data-precio="2.40" data-min="50" data-step="10"><div class="precio-fila"><b>US$2.40</b><span>per kit</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$120.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Tips ultrafinos 100 piezas" data-asin="SUQ5YDJ9WM" data-id="A08" data-c="herramientas acc"><div class="img"><a href="p/a08-en.html" class="ir-prod"><img src="img/productos/a08-mano.jpg" alt="Box of clear tips sorted by size" loading="lazy"></a><span class="moq">Min. 10 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/a08-en.html">Ultra-thin tips 100 pieces</a></h3><p class="det">No filing needed · by size</p><div class="chips"></div><div class="compra" data-codigo="SUQ5YDJ9WM" data-precio="9.30" data-min="10" data-step="10"><div class="precio-fila"><b>US$9.30</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="10" min="10" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$93.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Pulidor de 7 caras" data-asin="SUTJSYCMUZ" data-id="A10" data-c="herramientas acc"><div class="img"><a href="p/a10-en.html" class="ir-prod"><img src="img/productos/a10-mano.jpg" alt="Colored nail buffer" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a10-en.html">7-sided buffer</a></h3><p class="det">Files, buffs and shines</p><div class="chips"></div><div class="compra" data-codigo="SUTJSYCMUZ" data-precio="0.45" data-min="50" data-step="10"><div class="precio-fila"><b>US$0.45</b><span>per piece</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$22.50</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Palitos con mango de cristal" data-asin="SUEM4XVQ5W" data-id="A15" data-c="herramientas acc"><div class="img"><a href="p/a15-en.html" class="ir-prod"><img src="img/productos/a15-mano.jpg" alt="Bag of pink cuticle sticks" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a15-en.html">Sticks with a crystal handle</a></h3><p class="det">100 pieces · 7.5 or 9.5 cm</p><div class="chips"><span>Colors</span></div><div class="compra" data-codigo="SUEM4XVQ5W" data-precio="3.00" data-min="50" data-step="10"><div class="precio-fila"><b>US$3.00</b><span>per pack</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$150.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Toallitas sin pelusa" data-asin="SUB6CYXSCM" data-id="A03" data-c="herramientas acc"><div class="img"><a href="p/a03-en.html" class="ir-prod"><img src="img/productos/a03-mano.jpg" alt="Packs of white lint-free wipes" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a03-en.html">Lint-free wipes</a></h3><p class="det">Pack of 400 to 630 pieces · thick</p><div class="chips"></div><div class="compra" data-codigo="SUB6CYXSCM" data-precio="3.40" data-min="50" data-step="10"><div class="precio-fila"><b>US$3.40</b><span>per pack</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$170.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Regla para medir uñas" data-asin="SUY37CMM9M" data-id="A21" data-c="herramientas acc"><div class="img"><a href="p/a21-en.html" class="ir-prod"><img src="img/productos/a21-mano.jpg" alt="Clear rulers for measuring nails" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a21-en.html">Nail measuring ruler</a></h3><p class="det">Clear · flexible</p><div class="chips"></div><div class="compra" data-codigo="SUY37CMM9M" data-precio="0.40" data-min="50" data-step="10"><div class="precio-fila"><b>US$0.40</b><span>per piece</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$20.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <h3 class="cat-tit" data-g="gel">Gel and top coat</h3>
+        <article class="prod" data-nom="Lápiz gel ojo de gato con imán" data-asin="SUD8BZVWPN" data-id="A17" data-c="gel acc"><div class="img"><a href="p/a17-en.html" class="ir-prod"><img src="img/productos/a17-mano.jpg" alt="Cat eye gel pen and color swatches" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a17-en.html">Cat eye gel pen with magnet</a></h3><p class="det">12 colors · all in one</p><div class="chips"></div><div class="compra" data-codigo="SUD8BZVWPN" data-precio="3.40" data-min="50" data-step="10"><div class="precio-fila"><b>US$3.40</b><span>per piece</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$170.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Gel constructor sin lámpara" data-asin="SU74GMVWW7" data-id="A26" data-c="gel acc"><div class="img"><a href="p/a26-en.html" class="ir-prod"><img src="img/productos/a26-mano.jpg" alt="Jar of builder gel" loading="lazy"></a><span class="moq">Min. 10</span></div><div class="prod-cuerpo"><h3><a href="p/a26-en.html">No-lamp builder gel</a></h3><p class="det">Original brand · lengthens without a lamp</p><div class="chips"><span>Original brand</span></div><div class="compra" data-codigo="SU74GMVWW7" data-precio="7.20" data-min="10" data-step="10"><div class="precio-fila"><b>US$7.20</b><span>per bottle</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="10" min="10" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$72.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Top coat de salón 1 kg" data-asin="SUXQDJFDQU" data-id="A27" data-c="gel acc"><div class="img"><a href="p/a27-en.html" class="ir-prod"><img src="img/productos/a27-mano.jpg" alt="Black bottles of top coat" loading="lazy"></a><span class="moq">Min. 10</span></div><div class="prod-cuerpo"><h3><a href="p/a27-en.html">Salon top coat 1 kg</a></h3><p class="det">Original brand · professional size</p><div class="chips"><span>Original brand</span></div><div class="compra" data-codigo="SUXQDJFDQU" data-precio="43.80" data-min="10" data-step="10"><div class="precio-fila"><b>US$43.80</b><span>per bottle</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="10" min="10" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$438.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <h3 class="cat-tit" data-g="cajas">Boxes and bottles</h3>
+        <article class="prod" data-nom="Caja con tapa para press-on" data-asin="SUV5ESSCNV" data-id="A04" data-c="cajas acc"><div class="img"><a href="p/a04-en.html" class="ir-prod"><img src="img/productos/a04-mano.jpg" alt="Clear box with a lid that holds a set of nails" loading="lazy"></a><span class="moq">Min. 50 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/a04-en.html">Press-on box with lid</a></h3><p class="det">Clear · pink, white or black base</p><div class="chips"></div><div class="compra" data-codigo="SUV5ESSCNV" data-precio="1.30" data-min="50" data-step="10"><div class="precio-fila"><b>US$1.30</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$65.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Caja acrílica para press-on" data-asin="SUDH9X6GH8" data-id="A07" data-c="cajas acc"><div class="img"><a href="p/a07-en.html" class="ir-prod"><img src="img/productos/a07-mano.jpg" alt="Clear acrylic boxes with nails inside" loading="lazy"></a><span class="moq">Min. 50 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/a07-en.html">Acrylic press-on box</a></h3><p class="det">Clear · sturdy</p><div class="chips"></div><div class="compra" data-codigo="SUDH9X6GH8" data-precio="1.10" data-min="50" data-step="10"><div class="precio-fila"><b>US$1.10</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$55.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Caja doble capa para press-on" data-asin="SUS5ZN2GKD" data-id="A18" data-c="cajas acc"><div class="img"><a href="p/a18-en.html" class="ir-prod"><img src="img/productos/a18-mano.jpg" alt="Clear two-tier box with nails" loading="lazy"></a><span class="moq">Min. 50 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/a18-en.html">Double-layer press-on box</a></h3><p class="det">Holds the nails and the tools</p><div class="chips"></div><div class="compra" data-codigo="SUS5ZN2GKD" data-precio="2.50" data-min="50" data-step="10"><div class="precio-fila"><b>US$2.50</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$125.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Caja premium doble capa 8,5 cm" data-asin="SU59NRC39U" data-id="A20" data-c="cajas acc"><div class="img"><a href="p/a20-en.html" class="ir-prod"><img src="img/productos/a20-mano.jpg" alt="Clear square double-layer box" loading="lazy"></a><span class="moq">Min. 50 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/a20-en.html">Premium double-layer box 8.5 cm</a></h3><p class="det">High clarity</p><div class="chips"></div><div class="compra" data-codigo="SU59NRC39U" data-precio="2.20" data-min="50" data-step="10"><div class="precio-fila"><b>US$2.20</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$110.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Caja cuadrada transparente" data-asin="SUJ4VCR48S" data-id="A31" data-c="cajas acc"><div class="img"><a href="p/a31-en.html" class="ir-prod"><img src="img/productos/a31-mano.jpg" alt="Stacked clear square boxes" loading="lazy"></a><span class="moq">Min. 50 boxes</span></div><div class="prod-cuerpo"><h3><a href="p/a31-en.html">Clear square box</a></h3><p class="det">To store a set of press-ons</p><div class="chips"></div><div class="compra" data-codigo="SUJ4VCR48S" data-precio="0.95" data-min="50" data-step="10"><div class="precio-fila"><b>US$0.95</b><span>per box</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$47.50</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Frasco vacío con pincel 7/10 ml" data-asin="SU6Q4AHM5W" data-id="A12" data-c="cajas acc"><div class="img"><a href="p/a12-en.html" class="ir-prod"><img src="img/productos/a12-mano.jpg" alt="Empty black bottles with a brush" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a12-en.html">Empty bottle with brush 7/10 ml</a></h3><p class="det">Black · for your own gel</p><div class="chips"></div><div class="compra" data-codigo="SU6Q4AHM5W" data-precio="0.50" data-min="50" data-step="10"><div class="precio-fila"><b>US$0.50</b><span>per bottle</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$25.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Frasco negro mate 6/8 ml" data-asin="SUPHKPHRBH" data-id="A24" data-c="cajas acc"><div class="img"><a href="p/a24-en.html" class="ir-prod"><img src="img/productos/a24-mano.jpg" alt="Empty matte black bottles" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a24-en.html">Matte black bottle 6/8 ml</a></h3><p class="det">Protects the gel from light</p><div class="chips"></div><div class="compra" data-codigo="SUPHKPHRBH" data-precio="0.40" data-min="50" data-step="10"><div class="precio-fila"><b>US$0.40</b><span>per bottle</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$20.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <h3 class="cat-tit" data-g="exhibir">Display</h3>
+        <article class="prod" data-nom="Exhibidor acrílico para press-on" data-asin="SUHA7DC9FK" data-id="A22" data-c="exhibir acc"><div class="img"><a href="p/a22-en.html" class="ir-prod"><img src="img/productos/a22-mano.jpg" alt="Acrylic display with colored tips" loading="lazy"></a><span class="moq">Min. 10</span></div><div class="prod-cuerpo"><h3><a href="p/a22-en.html">Acrylic display for press-on</a></h3><p class="det">Acrylic · to show off your designs</p><div class="chips"></div><div class="compra" data-codigo="SUHA7DC9FK" data-precio="6.70" data-min="10" data-step="10"><div class="precio-fila"><b>US$6.70</b><span>per piece</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="10" min="10" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$67.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Tiras adhesivas para exhibir" data-asin="SU34FGAS6Z" data-id="A25" data-c="exhibir acc"><div class="img"><a href="p/a25-en.html" class="ir-prod"><img src="img/productos/a25-mano.jpg" alt="Red adhesive strip sheets" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a25-en.html">Adhesive strips for displays</a></h3><p class="det">For sticking tips onto color cards</p><div class="chips"></div><div class="compra" data-codigo="SU34FGAS6Z" data-precio="0.50" data-min="50" data-step="10"><div class="precio-fila"><b>US$0.50</b><span>per sheet</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$25.00</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+        <article class="prod" data-nom="Tarjeta de exhibición e instrucciones" data-asin="SUTU4U3DYJ" data-id="A30" data-c="exhibir acc"><div class="img"><a href="p/a30-en.html" class="ir-prod"><img src="img/productos/a30-mano.jpg" alt="Cardboard cards to display nails" loading="lazy"></a><span class="moq">Min. 50</span></div><div class="prod-cuerpo"><h3><a href="p/a30-en.html">Display card and instructions</a></h3><p class="det">To present the nail set</p><div class="chips"></div><div class="compra" data-codigo="SUTU4U3DYJ" data-precio="0.65" data-min="50" data-step="10"><div class="precio-fila"><b>US$0.65</b><span>per card</span></div><div class="cant"><button type="button" class="menos" aria-label="Remove 10">−</button><input type="number" inputmode="numeric" value="50" min="50" step="10" aria-label="Quantity"><button type="button" class="mas" aria-label="Add 10">+</button></div><p class="subtotal">Total <b>US$32.50</b></p><button class="comprar" type="button">Add to cart</button></div></div></article>
+
+      </div>
+      <div class="pedir-otro">
+        <div><b>Saw something in a reel and it's not here?</b>Send us the video or a photo and we'll look for it with our suppliers.</div>
+        <a class="btn btn-tinta" href="#cotizar">Find a product</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap full" id="tendencias">
+    <div class="sec-cab">
+      <div><h2>What's being filmed the most</h2><p>These are the products we see in technique reels from Brazil and Latin America this month. We can make all of them with your brand.</p></div>
+      <a class="btn btn-borde" href="#catalogo">See the catalog</a>
+    </div>
+    <div class="tend">
+      <article class="t-card"><div class="img"><img src="img/v35/ojogato.jpg" alt="Champagne magnetic with gold French" loading="lazy"></div><div class="t-cuerpo"><h3>Magnetic</h3><p class="alias">cat eye · magnetic polish</p><p>Kits of 6 to 12 shades with their magnet. The one that gets the most views in Brazil.</p><a href="#catalogo">See magnetics</a></div></article>
+      <article class="t-card"><div class="img"><img src="img/v35/aurora.jpg" alt="Aurora chrome" loading="lazy"></div><div class="t-cuerpo"><h3>Chrome and aurora</h3><p class="alias">chrome powder · aurora powder</p><p>Mirror and aurora powders with their applicator, in a bottle or a box with your name.</p><a href="#catalogo">See powders</a></div></article>
+      <article class="t-card"><div class="img"><img src="img/v35/lechoso.jpg" alt="Milky white builder" loading="lazy"></div><div class="t-cuerpo"><h3>Baby white</h3><p class="alias">milky white · baby white</p><p>Milky builder that doesn't yellow, in a bottle with brush or in a pot.</p><a href="#catalogo">See builder</a></div></article>
+      <article class="t-card"><div class="img"><img src="img/v35/francesa.jpg" alt="Deep white French on a pink base with shine" loading="lazy"></div><div class="t-cuerpo"><h3>Perfect French</h3><p class="alias">French · French tip</p><p>White gel for painting, liner brushes and cleanup for a crisp smile line.</p><a href="#catalogo">See brushes and gel</a></div></article>
+      <article class="t-card"><div class="img"><img src="img/v35/flores3d.jpg" alt="Nails with 3D flowers and pearls" loading="lazy"></div><div class="t-cuerpo"><h3>3D and relief</h3><p class="alias">3D nails · relief</p><p>Sculpting gel for flowers, plus assorted pearls and charms for your seasonal designs.</p><a href="#catalogo">See 3D</a></div></article>
+      <article class="t-card"><div class="img"><img src="img/v35/plata.jpg" alt="Silver magnetic on a white base" loading="lazy"></div><div class="t-cuerpo"><h3>Dual forms and builder</h3><p class="alias">dual forms · F1 form · overlay</p><p>Forms by size, builder and rubber base for quick extensions that last.</p><a href="#catalogo">See forms</a></div></article>
+    </div>
+  </section>
+
+  <section class="sec probador-sec" id="probador">
+    <div class="wrap probador">
+      <div class="frasco" id="frasco">
+        <img src="img/marca/botella.jpg" alt="Pink gel bottle with a white label showing your brand name">
+        <div class="logo" id="logo"><span id="logoTxt">Your Brand</span><small>GEL POLISH · 10 ML</small></div>
+      </div>
+      <div>
+        <span class="ep">Try it</span>
+        <h2>Type your brand and <em>see how it looks</em></h2>
+        <p style="font-size:17px;color:var(--tinta-2);max-width:46ch;margin:14px 0 0">This is how your gel would look with your own label. On the real order, we send you the design to approve before we make it.</p>
+        <div class="controles">
+          <label>Your brand name<input type="text" id="nombre" maxlength="18" value="Tu Marca" autocomplete="off"></label>
+          <div><b style="font-size:14.5px">Font</b>
+            <div class="opc" id="letras" style="margin-top:7px">
+              <button type="button" aria-pressed="true" data-f='"Bricolage Grotesque", sans-serif' data-s="3.6">Modern</button>
+              <button type="button" aria-pressed="false" data-f='"Playfair Display", serif' data-s="3.3" style="font-family:'Playfair Display';font-style:italic">Elegant</button>
+              <button type="button" aria-pressed="false" data-f='"Caveat Brush", cursive' data-s="4.3" style="font-family:'Caveat Brush'">Handwritten</button>
+              <button type="button" aria-pressed="false" data-f='"Unbounded", sans-serif' data-s="2.5" style="font-family:'Unbounded'">Y2K</button>
+            </div>
+          </div>
+          <div><b style="font-size:14.5px">Text color</b>
+            <div class="opc" id="colores" style="margin-top:7px">
+              <button type="button" class="col" aria-pressed="true" aria-label="Plum" style="--c:#2A1520"></button>
+              <button type="button" class="col" aria-pressed="false" aria-label="Pink" style="--c:#E8327C"></button>
+              <button type="button" class="col" aria-pressed="false" aria-label="Champagne" style="--c:#B8893A"></button>
+              <button type="button" class="col" aria-pressed="false" aria-label="Aurora blue" style="--c:#4058C8"></button>
+            </div>
+          </div>
+        </div>
+        <p class="nota">We can also customize the gel color, the cap, the shipping box and the thank-you card.</p>
+        <div class="acciones" style="margin-top:22px"><a class="btn btn-chicle" href="#cotizar">I want a quote for my brand</a></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec serie" id="serie">
+    <div class="wrap">
+      <div class="serie-cab">
+        <div><span class="ep" style="color:#E9C77B">For creators</span><h2>Your 7-day series, <em>with your own products</em></h2></div>
+        <p>"7 days, 7 designs" series are what get the most views. We put together the kit with your brand so you can film it, and whatever you sell afterward is yours.</p>
+      </div>
+      <div class="dias">
+        <div class="dia"><img src="img/v35/ojogato.jpg" alt="" loading="lazy"><span><small>Ep. 1</small>Gold magnetic</span></div>
+        <div class="dia"><img src="img/v35/plata.jpg" alt="" loading="lazy"><span><small>Ep. 2</small>Milky silver</span></div>
+        <div class="dia"><i class="sw" style="--c:#7E2A45"></i><span><small>Ep. 3</small>Wine</span></div>
+        <div class="dia"><img src="img/v35/aurora.jpg" alt="" loading="lazy"><span><small>Ep. 4</small>Aurora</span></div>
+        <div class="dia"><i class="sw" style="--c:#1F6B57"></i><span><small>Ep. 5</small>Emerald</span></div>
+        <div class="dia"><img src="img/v35/francesa.jpg" alt="" loading="lazy"><span><small>Ep. 6</small>French</span></div>
+        <div class="dia"><i class="sw" style="--c:#5B3E8C"></i><span><small>Ep. 7</small>Violet</span></div>
+      </div>
+      <div class="incluye">
+        <div><b>7 shades with your logo</b>50 bottles of each, with its magnet and box.</div>
+        <div><b>Product photos</b>With a clean background, ready for your Instagram and your store.</div>
+        <div><b>From US$520</b>Reference price without shipping. We'll give you an exact quote for your country.</div>
+      </div>
+      <div class="acciones"><a class="btn btn-chicle" href="#cotizar">I want my series</a><a class="btn btn-borde" style="color:#fff;box-shadow:inset 0 0 0 1.5px #fff" href="#como">How it works</a></div>
+    </div>
+  </section>
+
+  <section class="sec wrap full" id="como">
+    <div class="sec-cab"><div><h2>From your idea to your door</h2></div></div>
+    <div class="pasos-grid">
+      <div class="paso"><b>You choose</b><p>From the catalog, or send us the reel of what you want to sell.</p><span class="t">1 day</span></div>
+      <div class="paso"><b>We design</b><p>We send you the label and the box with your logo to approve.</p><span class="t">2–3 days</span></div>
+      <div class="paso"><b>Sample</b><p>We send you a sample or a video of the real product.</p><span class="t">5–10 days</span></div>
+      <div class="paso"><b>We make it</b><p>We check it piece by piece and send you photos before it ships.</p><span class="t">10–20 days</span></div>
+      <div class="paso"><b>It arrives</b><p>Packed and shipped to your home or your studio.</p><span class="t">7–15 days</span></div>
+    </div>
+  </section>
+
+  <section class="sec china-sec">
+    <div class="wrap china">
+      <div class="foto"><img src="img/marca/control.jpg" alt="Gloved hands checking the color of a gel bottle before shipping" loading="lazy"></div>
+      <div class="china-txt">
+        <span class="ep">Transparency</span>
+        <h2>We're in China so that <em>you don't have to go</em></h2>
+        <p>The same factories that make the big brands accept small orders if someone they trust brings them together. That's what we do: we negotiate, check the quality and ship it to your country, and you talk to us in Spanish.</p>
+        <ul class="checks">
+          <li>We go in person to see where each product is made.</li>
+          <li>Quality control and photos of your order before shipping.</li>
+          <li>TPO-free formulas and HEMA-free options, with their technical sheet.</li>
+          <li>You pay by card or bank transfer through Payoneer, after confirming your order with us. We buy and make your order once we receive payment.</li>
+        </ul>
+        <a class="btn btn-tinta" href="#cotizar">Talk to an advisor</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="tiempos">
+    <div class="sec-cab"><div><h2>Minimums and timelines, no fine print</h2><p>Reference values. Each quote comes with the exact numbers for your order.</p></div></div>
+    <div class="tabla-wrap">
+      <table class="tabla-t">
+        <tr><th>Product</th><th>Minimum order</th><th>Sample</th><th>Production</th><th>Shipping to your country</th></tr>
+        <tr><td>Gel and magnetic with your logo</td><td>50 bottles per color</td><td>5–10 days</td><td>10–15 days</td><td>7–15 days</td></tr>
+        <tr><td>Chrome and aurora powders</td><td>50 bottles per shade</td><td>5 days</td><td>7–12 days</td><td>7–15 days</td></tr>
+        <tr><td>Press-on</td><td>30 boxes per design</td><td>7 days</td><td>12–20 days</td><td>7–15 days</td></tr>
+        <tr><td>Lamps and equipment</td><td>10 pieces</td><td>5 days</td><td>7–15 days</td><td>7–15 days</td></tr>
+        <tr><td>Products without customization</td><td>No minimum per piece</td><td>—</td><td>in stock</td><td>7–15 days</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec wrap faq" id="faq">
+    <div class="faq-grid">
+      <h2>What people ask us most</h2>
+      <div>
+        <details open><summary>Why do you manufacture in China?</summary><p>Because that's where almost all of the world's nail supplies are made, including many well-known brands. The difference is which factory you work with and who checks the order: that's what we do.</p></details>
+        <details><summary>I saw a product in a reel. Can you get it?</summary><p>Yes. Send us the reel link or a screenshot and we'll look for it with our suppliers. If we find it, we'll send you options and a price.</p></details>
+        <details><summary>How long does my order take to arrive?</summary><p>With customization, between 4 and 7 weeks from when you approve the design. Products without customization, 1 to 3 weeks.</p></details>
+        <details><summary>How do I pay?</summary><p>First we confirm the price, shipping and timelines with you on WhatsApp. Then we send you a Payoneer payment link: you pay by card (Visa or Mastercard) or by bank transfer. We start buying and making your order once we receive payment, and we send you photos before shipping.</p></details>
+        <details><summary>Who takes care of customs?</summary><p>We tell you which shipping option works best for your country and help you with the paperwork. In the quote you see the shipping cost separately.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec cierre" id="cotizar">
+    <div class="wrap cierre-grid">
+      <div>
+        <h2>Tell us what <em>you want to sell</em></h2>
+        <p>We'll message you on WhatsApp with the quote and options for your brand. No commitment.</p>
+      </div>
+      <form class="form" id="formCotizar">
+        <div class="lista" id="lista"></div>
+        <div class="fila">
+          <label>Your name<input required autocomplete="given-name"></label>
+          <label>Your Instagram or TikTok @<input placeholder="@"></label>
+        </div>
+        <div class="fila">
+          <label>Country<select><option>Mexico</option><option>Brazil</option><option>Colombia</option><option>Peru</option><option>Chile</option><option>Argentina</option><option>Spain</option><option>Other</option></select></label>
+          <label>WhatsApp<input type="tel" required placeholder="+52 55 0000 0000"></label>
+        </div>
+        <label>What are you interested in?<select><option>Create my brand (with my logo)</option><option>My 7-day series</option><option>Buy products without customization</option><option>Find something I saw in a reel</option></select></label>
+        <button class="btn btn-chicle" type="submit">Send my order</button>
+        <small>We only use your number to reply to you.</small>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="velo" id="velo" hidden></div>
+<aside class="pedido" id="pedido" role="dialog" aria-modal="true" aria-labelledby="pedidoTit" hidden>
+  <div class="pedido-cab"><h2 id="pedidoTit">My order</h2><button type="button" class="cerrar" data-cerrar aria-label="Close">×</button></div>
+  <div class="pedido-cuerpo">
+    <p class="aviso-pago"><b>You don't pay anything yet.</b> When you send your order, someone on our team will message you on WhatsApp to confirm prices, shipping and the design with your logo. You only pay once you agree, by card or transfer through Payoneer.</p>
+    <ul class="items" id="items"></ul>
+    <p class="vacio" id="vacio">Your order is empty. Pick products from the catalog and tap "Add to cart".</p>
+    <div class="tot-fila"><span>Approximate total</span><b id="pedidoTotal">US$0.00</b></div>
+    <p class="nota-tot">Without shipping. We'll give you the final price on WhatsApp.</p>
+    <button type="button" class="seguir" data-cerrar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Keep shopping</button>
+    <form id="pedidoForm" class="pedido-form">
+      <label>Your name<input name="nombre" required autocomplete="given-name" maxlength="60"></label>
+      <label>Your WhatsApp<input name="whatsapp" type="tel" required placeholder="+55 11 90000 0000" maxlength="25" autocomplete="tel"></label>
+      <div class="fila">
+        <label>Country<select name="pais"><option>Mexico</option><option>Brazil</option><option>Colombia</option><option>Peru</option><option>Chile</option><option>Argentina</option><option>Spain</option><option>Other</option></select></label>
+        <label>Instagram or TikTok<input name="ig" placeholder="@" maxlength="40"></label>
+      </div>
+      <label>Note (optional)<input name="nota" placeholder="E.g.: I want my logo on the box" maxlength="160"></label>
+      <button class="btn-wa" type="submit" id="btnGenerar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Create my order table</button>
+      <small>First you see your order table, then you send it on WhatsApp.</small>
+    </form>
+    <div class="listo" id="listo" hidden>
+      <p class="listo-tit">Your order <b id="listoId"></b></p>
+      <p>This is your order table. Send it on WhatsApp so someone can go over it with you.</p>
+      <div class="tabla-ped" id="tablaPed"></div>
+      <a class="btn-wa" id="listoWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Send the table on WhatsApp</a>
+      <p class="peq-l">WhatsApp opens with your order table already written. Just tap "Send". We reply in less than one business day.</p>
+      <p class="acciones-t"><a id="verTabla" href="#" target="_blank" rel="noopener">Open the table in another tab</a> · <a id="bajarCsv" href="#" download>Download (Excel)</a></p>
+      <button type="button" class="btn btn-borde" id="nuevo">Make another order</button>
+    </div>
+  </div>
+</aside>
+<button type="button" class="arriba" id="arriba" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+<div class="barra-carrito" id="barra" hidden><span id="barraTxt"></span><button class="btn btn-chicle" type="button" data-abrir>View my order</button></div>
+<footer>
+  <div class="wrap">
+    <div class="pie">
+      <div>
+        <a class="marca" href="#"><img src="img/logo/alginra-cabecera-blanco.svg" alt="Alginra Pro Beauty" width="140" height="68"></a>
+        <p style="max-width:36ch;margin:0">We make and ship nail and lash products with your brand, from our suppliers in China to Latin America, Brazil and Spain.</p>
+        <div class="pagos" aria-label="Payment methods"><span>Payoneer</span><span>VISA</span><span>Mastercard</span><span>Bank transfer</span></div>
+      </div>
+      <div><h3>Catalog</h3><ul><li><a href="#tendencias">Trends</a></li><li><a href="#catalogo" data-ir="unas">Press-on nails</a></li><li><a href="#catalogo" data-ir="acc">Accessories and packaging</a></li></ul></div>
+      <div><h3>How we work</h3><ul><li><a href="#como">Process</a></li><li><a href="#tiempos">Minimums and timelines</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="#cotizar">WhatsApp</a></li><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Alginra Pro Beauty</span><span><a href="#">Legal notice</a> · <a href="#">Privacy</a></span></div>
+  </div>
+</footer>
+
+<a class="burbuja" id="ayuda" href="#cotizar" target="_blank" rel="noopener" aria-label="Talk to a person on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Talk to a person</span></a>
+
+<script>
+  const logo=document.getElementById('logo'), txt=document.getElementById('logoTxt'), nombre=document.getElementById('nombre');
+  nombre.addEventListener('input',()=>{txt.textContent=nombre.value.trim()||'Your Brand'});
+  function grupo(id,fn){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)})}
+  grupo('letras',b=>{logo.style.setProperty('--lf',b.dataset.f);logo.style.setProperty('--fs',b.dataset.s+'cqw')});
+  grupo('colores',b=>logo.style.setProperty('--lc',getComputedStyle(b).getPropertyValue('--c')));
+  let catSel='todo',busq='';
+  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  function aplicar(){const q=norm(busq.trim());let vis=0;
+    document.querySelectorAll('.prod').forEach(p=>{const okC=catSel==='todo'||p.dataset.c.split(' ').includes(catSel);const okQ=!q||norm(p.textContent+' '+p.dataset.asin).includes(q);p.hidden=!(okC&&okQ);if(!p.hidden)vis++});
+    document.querySelectorAll('.cat-tit').forEach(h=>{h.hidden=![...document.querySelectorAll('.prod[data-c^="'+h.dataset.g+' "]')].some(p=>!p.hidden)});
+    let m=document.querySelector('.sin-res');if(!vis){if(!m){m=document.createElement('p');m.className='sin-res';document.querySelector('.grid-prod').append(m)}m.textContent='Nothing found for “'+busq.trim()+'”. Try another word or message us on WhatsApp.';m.hidden=false}else if(m)m.hidden=true}
+  grupo('filtros',b=>{catSel=b.dataset.c;aplicar()});
+  document.querySelectorAll('[data-ir]').forEach(l=>l.addEventListener('click',()=>document.querySelector('#filtros [data-c="'+l.dataset.ir+'"]').click()));
+  {const f=document.querySelector('.buscar'),i=f.querySelector('input');i.addEventListener('input',()=>{busq=i.value;aplicar()});f.addEventListener('submit',()=>{busq=i.value;aplicar();document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})})}
+  const lista=document.getElementById('lista'), cont=document.getElementById('contador'), barra=document.getElementById('barra'), barraTxt=document.getElementById('barraTxt');
+  const carrito=new Map(); const usd=n=>'US$'+n.toFixed(2);
+  function pintar(){
+    let piezas=0,total=0,filas='';
+    carrito.forEach((v,k)=>{piezas+=v.q;total+=v.q*v.p;filas+=`<tr><td>${verNom(k)} × ${v.q}</td><td>${usd(v.q*v.p)}</td></tr>`});
+    cont.textContent=carrito.size; barra.hidden=!carrito.size;
+    barraTxt.textContent=`${carrito.size} product${carrito.size>1?'s':''} · ${usd(total)}`;
+    lista.style.display=carrito.size?'block':'none';
+    lista.innerHTML=`<table>${filas}<tr class="tot"><td>Approx. total</td><td>${usd(total)}</td></tr></table>`;
+    guardar();
+  }
+  function verNom(k){const t=[...document.querySelectorAll('.prod')].find(p=>p.dataset.nom===k);return t?t.querySelector('h3').textContent:k}
+  const LS='surtido-pedido';
+  function guardar(){try{localStorage.setItem(LS,JSON.stringify(Object.fromEntries(carrito)))}catch(e){}}
+  document.querySelectorAll('.compra').forEach(c=>{
+    const p=+c.dataset.precio, min=+c.dataset.min, st=+c.dataset.step, inp=c.querySelector('input'), sub=c.querySelector('.subtotal b'), btn=c.querySelector('.comprar'), nom=c.closest('.prod').dataset.nom;
+    const fijar=q=>{q=Math.max(min,Math.round((q||min)/st)*st);inp.value=q;sub.textContent=usd(q*p);if(carrito.has(nom)){carrito.get(nom).q=q;pintar()}};
+    c.querySelector('.menos').onclick=()=>fijar(+inp.value-st);
+    c.querySelector('.mas').onclick=()=>fijar(+inp.value+st);
+    inp.onchange=()=>fijar(+inp.value);
+    btn.onclick=()=>{if(carrito.has(nom)){carrito.delete(nom);btn.classList.remove('en');btn.textContent='Add to cart'}else{carrito.set(nom,{q:+inp.value,p});btn.classList.add('en');btn.textContent='In your cart ✓'}pintar()};
+  });
+  // pedido guardado (también lo llenan las páginas de producto)
+  try{const g=JSON.parse(localStorage.getItem(LS)||'{}');Object.entries(g).forEach(([nom,v])=>{const h=[...document.querySelectorAll('.prod')].find(x=>x.dataset.nom===nom);if(!h||!(v.q>0))return;const c=h.querySelector('.compra');carrito.set(nom,{q:+v.q,p:+c.dataset.precio});c.querySelector('input').value=v.q;c.querySelector('.subtotal b').textContent=usd(v.q*c.dataset.precio);const bt=c.querySelector('.comprar');bt.classList.add('en');bt.textContent='In your cart ✓'});if(carrito.size)pintar()}catch(e){}
+
+  /* ===== pedido: Google Sheet + WhatsApp ===== */
+  const CONFIG={
+    whatsapp:'886912168947',    // +886 912-168-947 (recibe los pedidos)
+    sitio:'',                   // dirección pública del sitio cuando tenga dominio; vacío = la dirección actual
+    sheetUrl:''                 // TODO SEB: URL /exec de Apps Script (ver integraciones/GUIA-pedidos.md)
+  };
+  document.getElementById('ayuda').href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hi, I need help')}`;
+  const CAT={navidad:'Christmas',basicas:'Everyday basics',gato:'Cat eye',mano:'Handmade',pies:'For toes',pegamento:'Glue and adhesives',herramientas:'Tools and kits',gel:'Gel and top coat',cajas:'Boxes and bottles',exhibir:'Display'};
+  // conteo por categoría
+  document.querySelectorAll('#filtros button').forEach(b=>{const c=b.dataset.c;const n=c==='todo'?document.querySelectorAll('.prod').length:[...document.querySelectorAll('.prod')].filter(p=>p.dataset.c.split(' ').includes(c)).length;b.insertAdjacentHTML('beforeend',`<span class="num">${n}</span>`)});
+  const panel=document.getElementById('pedido'), velo=document.getElementById('velo'), ul=document.getElementById('items'), form=document.getElementById('pedidoForm'), listo=document.getElementById('listo');
+  function abrir(e){if(e)e.preventDefault();dibujar();panel.hidden=velo.hidden=false;document.body.style.overflow='hidden';panel.querySelector('.cerrar').focus()}
+  function cerrar(){panel.hidden=velo.hidden=true;document.body.style.overflow=''}
+  document.querySelectorAll('[data-abrir]').forEach(b=>b.addEventListener('click',abrir));
+  document.querySelectorAll('[data-cerrar]').forEach(b=>b.addEventListener('click',cerrar));
+  velo.addEventListener('click',cerrar); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)cerrar()});
+  const tarjeta=nom=>[...document.querySelectorAll('.prod')].find(p=>p.dataset.nom===nom);const ver=nom=>tarjeta(nom).querySelector('h3').textContent;
+  function dibujar(){
+    ul.innerHTML='';let total=0;
+    carrito.forEach((v,nom)=>{const card=tarjeta(nom),c=card.querySelector('.compra'),min=+c.dataset.min,st=+c.dataset.step;total+=v.q*v.p;
+      const li=document.createElement('li');li.className='item';
+      li.innerHTML=`<img src="${card.querySelector('.img img').getAttribute('src')}" alt=""><div><b>${ver(nom)}</b><small>${c.dataset.codigo} · ${usd(v.p)} ${card.querySelector('.precio-fila span').textContent}</small><div class="cant"><button type="button" aria-label="Less">−</button><input type="number" value="${v.q}" min="${min}" step="${st}" aria-label="Quantity"><button type="button" aria-label="More">+</button></div></div><div class="der">${usd(v.q*v.p)}<button type="button" class="quitar">Remove</button></div>`;
+      const [m,i,p]=li.querySelectorAll('.cant > *');const ext=c.querySelector('input');
+      const set=q=>{ext.value=q;ext.onchange();dibujar()};
+      m.onclick=()=>set(+i.value-st);p.onclick=()=>set(+i.value+st);i.onchange=()=>set(+i.value);
+      li.querySelector('.quitar').onclick=()=>{c.querySelector('.comprar').click();dibujar()};
+      ul.appendChild(li)});
+    document.getElementById('pedidoTotal').textContent=usd(total);
+    document.getElementById('vacio').hidden=!!carrito.size;
+    form.querySelector('.btn-wa').disabled=!carrito.size;
+  }
+  function nuevoId(){const d=new Date(),a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let k=0;k<4;k++)r+=a[Math.floor(Math.random()*a.length)];return `SUR-${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${r}`}
+  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const plu=(u,n)=>n>1&&!/s$/.test(u)?(/(x|ch|sh)$/.test(u)?u+'es':u+'s'):u;
+  function tablaHTML(o){
+    const filas=o.items.map(it=>`<tr><td class="cod-t">${esc(it.codigo)}</td><td>${esc(it.nombre)}</td><td class="n">${it.cantidad} ${esc(plu(it.unidad,it.cantidad))}</td><td class="n">${usd(it.precio)}</td><td class="n">${usd(it.subtotal)}</td></tr>`).join('');
+    return `<table><thead><tr><th>Code</th><th>Product</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Subtotal</th></tr></thead><tbody>${filas}</tbody><tfoot><tr><td colspan="4">Approx. total (shipping not included)</td><td class="n">${usd(o.total)}</td></tr></tfoot></table>`+
+      `<div class="meta">Order <b>${esc(o.id)}</b> · ${esc(o.fecha)}<br>${esc(o.nombre)} · ${esc(o.pais)} · ${esc(o.whatsapp)}${o.ig?' · '+esc(o.ig):''}${o.nota?'<br>Note: '+esc(o.nota):''}</div>`}
+  function b64url(str){const b=new TextEncoder().encode(str);let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  const enMarco=(()=>{try{return window.top!==window}catch(e){return true}})();
+  function enlaceTabla(o){
+    if(!CONFIG.sitio&&enMarco)return '';
+    const d={i:o.id,f:o.fecha,n:o.nombre,p:o.pais,g:o.ig||'',o:o.nota||'',t:o.total,x:o.items.map(it=>[it.codigo,it.nombre,it.cantidad,it.unidad,it.precio])};
+    const base=CONFIG.sitio||location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');
+    return base+'pedido-en.html#d='+b64url(JSON.stringify(d))}
+  function mensajeWA(o,enlace){
+    const lineas=o.items.map((it,k)=>`${k+1}. ${it.codigo} · ${it.nombre} · ${it.cantidad} ${plu(it.unidad,it.cantidad)} × ${usd(it.precio)} = ${usd(it.subtotal)}`).join('\n');
+    return `Hi, this is my order ${o.id} (not paid yet).\n\nCode · Product · Qty × Price = Subtotal\n${lineas}\n\nApprox. total: ${usd(o.total)} (shipping not included)\nName: ${o.nombre}\nMy WhatsApp: ${o.whatsapp}\nCountry: ${o.pais}${o.ig?'\nIG/TikTok: '+o.ig:''}${o.nota?'\nNote: '+o.nota:''}${enlace?'\n\nSee the table: '+enlace:''}`}
+  function csvPedido(o){
+    const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const r=[['Order',o.id],['Date',o.fecha],['Name',o.nombre],['WhatsApp',o.whatsapp],['Country',o.pais],['IG/TikTok',o.ig||''],['Note',o.nota||''],[],['Code','Product','Quantity','Unit','Price US$','Subtotal US$']];
+    o.items.forEach(it=>r.push([it.codigo,it.nombre,it.cantidad,it.unidad,it.precio.toFixed(2),it.subtotal.toFixed(2)]));
+    r.push([],['','','','','Total US$',o.total.toFixed(2)]);
+    return r.map(x=>x.map(q).join(',')).join('\r\n')}
+  form.addEventListener('submit',e=>{
+    e.preventDefault(); if(!carrito.size)return;
+    const f=new FormData(form), id=nuevoId(); let total=0;
+    const items=[...carrito].map(([nom,v])=>{const card=tarjeta(nom),c=card.querySelector('.compra');const sub=+(v.q*v.p).toFixed(2);total+=sub;
+      return {codigo:c.dataset.codigo,nombre:ver(nom),categoria:CAT[card.dataset.c.split(' ')[0]]||'',cantidad:v.q,unidad:card.querySelector('.precio-fila span').textContent.replace(/^(por|per) /,''),precio:v.p,subtotal:sub}});
+    const pedido={id,nombre:f.get('nombre'),whatsapp:f.get('whatsapp'),pais:f.get('pais'),ig:f.get('ig'),nota:f.get('nota'),total:+total.toFixed(2),items};
+    // 1) Google Sheet (no bloquea; sendBeacon sobrevive al cambio de pestaña)
+    if(CONFIG.sheetUrl){const body=JSON.stringify(pedido);
+      if(!(navigator.sendBeacon&&navigator.sendBeacon(CONFIG.sheetUrl,new Blob([body],{type:'text/plain;charset=utf-8'}))))
+        fetch(CONFIG.sheetUrl,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body}).catch(()=>{});}
+    // 2) WhatsApp con el pedido escrito
+    // 2) tabla del pedido + enlace + WhatsApp
+    pedido.fecha=new Date().toISOString().slice(0,10);
+    const enlace=enlaceTabla(pedido);
+    document.getElementById('tablaPed').innerHTML=tablaHTML(pedido);
+    const url=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensajeWA(pedido,enlace))}`;
+    document.getElementById('listoId').textContent=id; document.getElementById('listoWa').href=url;
+    document.getElementById('verTabla').href=enlace; document.querySelector('.acciones-t').hidden=!enlace;
+    const csv=document.getElementById('bajarCsv'); csv.href=URL.createObjectURL(new Blob(['\ufeff'+csvPedido(pedido)],{type:'text/csv;charset=utf-8'})); csv.download=`order-${id}.csv`;
+    form.hidden=true; listo.hidden=false; listo.parentElement.scrollTop=listo.offsetTop-12;
+  });
+  document.getElementById('nuevo').onclick=()=>{[...carrito.keys()].forEach(nom=>tarjeta(nom).querySelector('.comprar').click());form.reset();form.hidden=false;listo.hidden=true;cerrar()};
+  {const fc=document.getElementById('formCotizar');fc.addEventListener('submit',e=>{e.preventDefault();
+    const v=[...fc.querySelectorAll('input,select')].map(x=>x.value.trim());const [nom,ig,pais,wa,interes]=v;
+    let msg=`Hi, I'm ${nom}${ig?' ('+ig+')':''}, from ${pais}. I'm interested in: ${interes}.\nMy WhatsApp: ${wa}`;
+    if(carrito.size)msg+='\n\nProducts I picked:\n'+[...carrito].map(([n,x])=>{const c=tarjeta(n).querySelector('.compra');return `• ${c.dataset.codigo} · ${ver(n)} · ${x.q}`}).join('\n');
+    const url=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    const sm=fc.querySelector('small');sm.innerHTML='';const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Tap here to send us your message on WhatsApp';a.style.cssText='color:inherit;font-weight:700';sm.append(a);
+    try{window.open(url,'_blank','noopener')}catch(_){}})}
+  if(location.hash==='#pedido'&&carrito.size)abrir();
+
+  // v3.19: ver una foto completa (las tiras anchas no se recortan)
+  const visor=(()=>{let d;return(src,alt)=>{
+    if(!d){d=document.createElement('dialog');d.className='visor';d.setAttribute('aria-label','Large photo');
+      d.innerHTML='<div class="v-cab"><p></p><button type="button" class="v-cerrar">Close ✕</button></div><div class="v-lienzo"><img alt=""></div><p class="v-pista" hidden>Swipe to see the whole strip ↔</p>';
+      document.body.append(d);d.querySelector('.v-cerrar').onclick=()=>d.close();
+      d.addEventListener('click',e=>{if(e.target===d||e.target.classList.contains('v-lienzo'))d.close()});}
+    const im=d.querySelector('img'),lz=d.querySelector('.v-lienzo'),pi=d.querySelector('.v-pista');
+    d.querySelector('.v-cab p').textContent=alt||'';im.alt=alt||'';
+    const ajustar=()=>{const r=im.naturalWidth/im.naturalHeight,ancha=r>1.3;d.classList.toggle('ancha',ancha);
+      if(ancha){const h=Math.min(Math.max(im.naturalHeight,lz.clientWidth*1.6/r),lz.clientHeight*.6);im.style.height=h+'px';}else im.style.height='';
+      lz.scrollLeft=0;pi.hidden=!(lz.scrollWidth>lz.clientWidth+4);};
+    im.onload=ajustar;im.src=src;if(d.showModal)d.showModal();else d.setAttribute('open','');if(im.complete&&im.naturalWidth)ajustar();};})();
+  document.querySelectorAll('.prod .tips').forEach(b=>b.onclick=()=>{const i=b.querySelector('img');visor(i.src,i.alt)});
+  // v3.18: volver desde una página de producto a la misma tarjeta
+  {const m=location.hash.match(/^#ver-(\w+)$/);if(m){const card=document.querySelector('.prod[data-id="'+m[1].toUpperCase()+'"]');if(card){if(card.hidden)document.querySelector('#filtros [data-c="todo"]').click();requestAnimationFrame(()=>{card.scrollIntoView({block:'center'});card.classList.add('visto');setTimeout(()=>card.classList.add('fuera'),50)})}}}
+  {const up=document.getElementById('arriba');const f=()=>{up.hidden=scrollY<900};addEventListener('scroll',f,{passive:true});f();up.onclick=()=>scrollTo({top:0,behavior:'smooth'})}
+</script>
+<script>(()=>{const K='surtido-idioma',L=document.documentElement.lang.slice(0,2);const ir=a=>a.getAttribute('href').split('#')[0]+location.hash;document.querySelectorAll('.idioma a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();try{localStorage.setItem(K,a.dataset.l)}catch(_){}location.href=ir(a)}));let p;try{p=localStorage.getItem(K)}catch(_){}if(p&&p!==L){const a=document.querySelector('.idioma a[data-l="'+p+'"]');if(a)location.replace(ir(a))}})()</script>
+</body>
+</html>
